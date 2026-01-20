@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Security System Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Socket.IO -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.5.4/socket.io.min.js"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: #fff;
+        }
+
+        header {
+            padding: 20px;
+            background: #020617;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            font-size: 22px;
+        }
+
+        .status {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            background: red;
+        }
+
+        .armed {
+            background: #dc2626;
+        }
+
+        .disarmed {
+            background: #16a34a;
+        }
+
+        .container {
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #020617;
+            border-radius: 12px;
+            padding: 15px;
+        }
+
+        .card h2 {
+            font-size: 14px;
+            margin-bottom: 10px;
+            color: #94a3b8;
+        }
+
+        .camera-box {
+            position: relative;
+            background: black;
+            border-radius: 10px;
+            overflow: hidden;
+            aspect-ratio: 4 / 3;
+        }
+
+        .camera-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .camera-label {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background: rgba(0,0,0,0.6);
+            padding: 4px 8px;
+            font-size: 11px;
+            border-radius: 5px;
+        }
+
+        .camera-status {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: red;
+        }
+
+        .online {
+            background: #22c55e;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        button {
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-green { background: #16a34a; color: #fff; }
+        .btn-red { background: #dc2626; color: #fff; }
+        .btn-blue { background: #2563eb; color: #fff; }
+        .btn-yellow { background: #ca8a04; color: #000; }
+
+        .logs {
+            max-height: 200px;
+            overflow-y: auto;
+            font-size: 12px;
+            background: #020617;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .log {
+            margin-bottom: 6px;
+            color: #cbd5f5;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🛡️ Security Dashboard</h1>
+    <div id="systemStatus" class="status armed">ARMED</div>
+</header>
+
+<div class="container">
+
+    <!-- Door Camera -->
+    <div class="card">
+        <h2>🚪 Door Camera</h2>
+        <div class="camera-box">
+            <img id="doorCameraFeed" src="">
+            <div class="camera-label">ENTRANCE</div>
+            <div id="doorCameraStatus" class="camera-status"></div>
+        </div>
+    </div>
+
+    <!-- Perimeter Camera -->
+    <div class="card">
+        <h2>🏠 Perimeter Camera</h2>
+        <div class="camera-box">
+            <img id="perimeterCameraFeed" src="">
+            <div class="camera-label">OUTSIDE</div>
+            <div id="perimeterCameraStatus" class="camera-status"></div>
+        </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="card">
+        <h2>🎮 Controls</h2>
+        <div class="buttons">
+            <button class="btn-green" onclick="unlockDoor()">🔓 Unlock</button>
+            <button class="btn-blue" onclick="lockDoor()">🔒 Lock</button>
+            <button class="btn-red" onclick="alarmOn()">🚨 Alarm ON</button>
+            <button class="btn-yellow" onclick="alarmOff()">🔕 Alarm OFF</button>
+            <button class="btn-red" onclick="armSystem()">ARM</button>
+            <button class="btn-green" onclick="disarmSystem()">DISARM</button>
+        </div>
+    </div>
+
+    <!-- Logs -->
+    <div class="card">
+        <h2>📋 Logs</h2>
+        <div id="logs" class="logs"></div>
+    </div>
+
+</div>
+
+<script>
+    const socket = io("http://localhost:5000");
+
+    socket.on("connect", () => {
+        log("Connected to server");
+    });
+
+    socket.on("frame", data => {
+        const img = document.getElementById("doorCameraFeed");
+        const status = document.getElementById("doorCameraStatus");
+
+        img.src = "data:image/jpeg;base64," + data.image;
+        status.classList.add("online");
+    });
+
+    function log(message) {
+        const logs = document.getElementById("logs");
+        const div = document.createElement("div");
+        div.className = "log";
+        div.textContent = new Date().toLocaleTimeString() + " - " + message;
+        logs.prepend(div);
+    }
+
+    function unlockDoor() { log("Door unlocked"); }
+    function lockDoor() { log("Door locked"); }
+    function alarmOn() { log("Alarm activated"); }
+    function alarmOff() { log("Alarm stopped"); }
+    function armSystem() {
+        document.getElementById("systemStatus").textContent = "ARMED";
+        document.getElementById("systemStatus").className = "status armed";
+        log("System armed");
+    }
+    function disarmSystem() {
+        document.getElementById("systemStatus").textContent = "DISARMED";
+        document.getElementById("systemStatus").className = "status disarmed";
+        log("System disarmed");
+    }
+</script>
+
+</body>
+</html>

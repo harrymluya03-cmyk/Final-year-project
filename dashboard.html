@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IoT Home Security System</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            color: #fff;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        header h1 {
+            font-size: 1.8em;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #00d4ff, #00ff88);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.3;
+        }
+        
+        header p {
+            opacity: 0.8;
+            font-size: 1em;
+        }
+        
+        .status-bar {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        
+        .status-indicator {
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .status-indicator .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .status-monitoring { background: rgba(0, 212, 255, 0.2); border: 1px solid #00d4ff; }
+        .status-monitoring .dot { background: #00d4ff; }
+        
+        .status-door-locked { background: rgba(255, 193, 7, 0.2); border: 1px solid #ffc107; }
+        .status-door-locked .dot { background: #ffc107; }
+        
+        .status-door-unlocked { background: rgba(0, 255, 136, 0.2); border: 1px solid #00ff88; }
+        .status-door-unlocked .dot { background: #00ff88; }
+        
+        .status-alarm { background: rgba(255, 0, 0, 0.2); border: 1px solid #ff0000; }
+        .status-alarm .dot { background: #ff0000; animation: alarm-pulse 0.5s infinite; }
+        
+        .status-perimeter { background: rgba(138, 43, 226, 0.2); border: 1px solid #8a2be2; }
+        .status-perimeter .dot { background: #8a2be2; }
+        
+        @keyframes alarm-pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.3; transform: scale(1.3); }
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 20px;
+        }
+        
+        .grid-full {
+            grid-column: 1 / -1;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .card h2 {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.3em;
+        }
+        
+        .camera-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+        }
+        
+        .camera-feed {
+            width: 100%;
+            background: #000;
+            border-radius: 10px;
+            min-height: 240px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .camera-feed img {
+            width: 100%;
+            height: auto;
+            max-height: 300px;
+            object-fit: contain;
+        }
+        
+        .camera-feed .placeholder {
+            color: #666;
+        }
+        
+        .camera-label {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            font-weight: bold;
+        }
+        
+        .camera-label.entrance { border: 2px solid #00d4ff; color: #00d4ff; }
+        .camera-label.perimeter { border: 2px solid #8a2be2; color: #8a2be2; }
+        
+        .live-indicator {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #ff0000;
+            padding: 3px 10px;
+            border-radius: 10px;
+            font-size: 0.75em;
+            font-weight: bold;
+            animation: live-blink 1s infinite;
+        }
+        
+        @keyframes live-blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .recognition-result {
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 15px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .recognition-result.granted {
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.2), rgba(0, 200, 100, 0.1));
+            border: 2px solid #00ff88;
+        }
+        
+        .recognition-result.denied {
+            background: linear-gradient(135deg, rgba(255, 0, 0, 0.2), rgba(200, 0, 0, 0.1));
+            border: 2px solid #ff0000;
+        }
+        
+        .recognition-result.waiting {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .recognition-result .name {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .recognition-result .confidence {
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+        
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s ease;
+            flex: 1;
+            min-width: 120px;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #00d4ff, #0099cc);
+            color: #fff;
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #00ff88, #00cc6a);
+            color: #000;
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, #ff4444, #cc0000);
+            color: #fff;
+        }
+        
+        .btn-warning {
+            background: linear-gradient(135deg, #ffc107, #cc9900);
+            color: #000;
+        }
+        
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .btn-purple {
+            background: linear-gradient(135deg, #8a2be2, #6a1bb2);
+            color: #fff;
+        }
+        
+        /* Activity Log Styles */
+        .activity-log {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .log-entry {
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .log-entry.granted {
+            background: rgba(0, 255, 136, 0.1);
+            border-left: 4px solid #00ff88;
+        }
+        
+        .log-entry.denied {
+            background: rgba(255, 0, 0, 0.1);
+            border-left: 4px solid #ff0000;
+        }
+        
+        .log-entry.info {
+            background: rgba(0, 212, 255, 0.1);
+            border-left: 4px solid #00d4ff;
+        }
+        
+        .log-entry.perimeter {
+            background: rgba(138, 43, 226, 0.1);
+            border-left: 4px solid #8a2be2;
+        }
+        
+        .log-entry .log-icon {
+            font-size: 1.2em;
+            margin-right: 10px;
+        }
+        
+        .log-entry .log-message {
+            flex: 1;
+        }
+        
+        .log-entry .log-details {
+            font-size: 0.85em;
+            opacity: 0.7;
+        }
+        
+        .log-entry .time {
+            font-size: 0.8em;
+            opacity: 0.7;
+            white-space: nowrap;
+        }
+        
+        /* Password Protected Section */
+        .protected-section {
+            display: none;
+        }
+        
+        .protected-section.unlocked {
+            display: block;
+        }
+        
+        .password-gate {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .password-gate input {
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            font-size: 1em;
+            width: 200px;
+            margin-right: 10px;
+        }
+        
+        /* Enrollment Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: #1a1a2e;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .modal-content h3 {
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            opacity: 0.8;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            font-size: 1em;
+        }
+        
+        .known-faces {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .face-tag {
+            background: rgba(0, 212, 255, 0.2);
+            border: 1px solid #00d4ff;
+            padding: 8px 15px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .face-tag .delete {
+            cursor: pointer;
+            opacity: 0.6;
+        }
+        
+        .face-tag .delete:hover {
+            opacity: 1;
+            color: #ff4444;
+        }
+        
+        /* Alert Banner */
+        .alert-banner {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px;
+            text-align: center;
+            font-size: 1.5em;
+            font-weight: bold;
+            z-index: 999;
+            display: none;
+        }
+        
+        .alert-banner.intruder {
+            background: linear-gradient(90deg, #ff0000, #cc0000);
+            animation: alert-flash 0.5s infinite;
+            display: block;
+        }
+        
+        .alert-banner.granted {
+            background: linear-gradient(90deg, #00ff88, #00cc6a);
+            color: #000;
+            display: block;
+        }
+        
+        .alert-banner.perimeter-alert {
+            background: linear-gradient(90deg, #8a2be2, #6a1bb2);
+            animation: alert-flash 0.5s infinite;
+            display: block;
+        }
+        
+        @keyframes alert-flash {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        /* Stats Cards */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .stat-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+        }
+        
+        .stat-card .stat-value {
+            font-size: 2em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .stat-card .stat-label {
+            font-size: 0.85em;
+            opacity: 0.7;
+        }
+        
+        .stat-card.success .stat-value { color: #00ff88; }
+        .stat-card.danger .stat-value { color: #ff4444; }
+        .stat-card.info .stat-value { color: #00d4ff; }
+        .stat-card.purple .stat-value { color: #8a2be2; }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.3em;
+            }
+            
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .camera-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Alert Banner -->
+    <div id="alertBanner" class="alert-banner"></div>
+
+    <div class="container">
+        <header>
+            <h1>🏠 An Intelligent IoT-Based Home Security System Featuring Dual-Camera Surveillance and Real-Time Web Alerts</h1>
+            <p>Face Recognition & Perimeter Monitoring</p>
+        </header>
+
+        <!-- Status Bar -->
+        <div class="status-bar">
+            <div id="monitoringStatus" class="status-indicator status-monitoring">
+                <span class="dot"></span>
+                <span>Monitoring: <span id="monitoringText">Stopped</span></span>
+            </div>
+            <div id="perimeterStatus" class="status-indicator status-perimeter">
+                <span class="dot"></span>
+                <span>Perimeter: <span id="perimeterText">Active</span></span>
+            </div>
+            <div id="doorStatus" class="status-indicator status-door-locked">
+                <span class="dot"></span>
+                <span>Door: <span id="doorText">Locked</span></span>
+            </div>
+            <div id="alarmStatus" class="status-indicator" style="display: none;">
+                <span class="dot"></span>
+                <span>⚠️ ALARM ACTIVE</span>
+            </div>
+        </div>
+
+        <div class="grid">
+            <!-- Dual Camera Surveillance -->
+            <div class="card grid-full">
+                <h2>📹 Dual-Camera Surveillance</h2>
+                <div class="camera-grid">
+                    <!-- Entrance Camera -->
+                    <div>
+                        <h3 style="margin-bottom: 10px; color: #00d4ff;">🚪 Entrance Camera</h3>
+                        <div class="camera-feed">
+                            <span class="camera-label entrance">ENTRANCE</span>
+                            <span class="live-indicator">● LIVE</span>
+                            <img id="entranceCameraFrame" src="/api/capture" alt="Entrance Camera" 
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                            <div class="placeholder" style="display: none;">Entrance camera unavailable</div>
+                        </div>
+                        <div id="recognitionResult" class="recognition-result waiting">
+                            <div class="name">Waiting...</div>
+                            <div class="confidence">No face detected</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Perimeter Camera -->
+                    <div>
+                        <h3 style="margin-bottom: 10px; color: #8a2be2;">🔒 Perimeter Fence Camera</h3>
+                        <div class="camera-feed">
+                            <span class="camera-label perimeter">PERIMETER</span>
+                            <span class="live-indicator">● LIVE</span>
+                            <img id="perimeterCameraFrame" src="" alt="Perimeter Camera"
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                            <div class="placeholder" style="display: none;">Perimeter camera unavailable</div>
+                        </div>
+                        <div style="text-align: center; margin-top: 15px; padding: 10px; background: rgba(138, 43, 226, 0.1); border-radius: 10px;">
+                            <span style="color: #8a2be2;">🛡️ Perimeter Status: </span>
+                            <span id="perimeterStatusText" style="color: #00ff88;">Secure</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="controls" style="margin-top: 20px;">
+                    <button id="btnStartMonitor" class="btn-success" onclick="startMonitoring()">
+                        ▶️ Start Face Recognition
+                    </button>
+                    <button id="btnStopMonitor" class="btn-secondary" onclick="stopMonitoring()" style="display: none;">
+                        ⏹️ Stop Face Recognition
+                    </button>
+                </div>
+            </div>
+
+            <!-- Door Controls -->
+            <div class="card">
+                <h2>🔐 Door Control</h2>
+                <div class="controls" style="margin-bottom: 20px;">
+                    <button class="btn-success" onclick="unlockDoor()">
+                        🔓 Unlock Door
+                    </button>
+                    <button class="btn-warning" onclick="lockDoor()">
+                        🔒 Lock Door
+                    </button>
+                </div>
+                <div class="controls">
+                    <button class="btn-danger" onclick="triggerAlarm()">
+                        🚨 Trigger Alarm
+                    </button>
+                    <button class="btn-secondary" onclick="stopAlarm()">
+                        🔕 Stop Alarm
+                    </button>
+                </div>
+                
+                <!-- Password Protected Enrollment -->
+                <div style="margin-top: 30px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px;">
+                    <h3 style="margin-bottom: 15px;">👤 Face Enrollment</h3>
+                    
+                    <div id="passwordGate" class="password-gate">
+                        <p style="margin-bottom: 15px; opacity: 0.7;">Enter admin password to manage enrolled faces</p>
+                        <input type="password" id="adminPassword" placeholder="Enter password" onkeypress="if(event.key==='Enter')checkPassword()">
+                        <button class="btn-primary" onclick="checkPassword()" style="min-width: auto; padding: 12px 20px;">
+                            🔑 Unlock
+                        </button>
+                    </div>
+                    
+                    <div id="enrollmentSection" class="protected-section">
+                        <div class="known-faces" id="knownFaces">
+                            <!-- Populated dynamically -->
+                        </div>
+                        <div class="controls" style="margin-top: 15px;">
+                            <button class="btn-primary" onclick="showEnrollModal()">
+                                ➕ Enroll New Face
+                            </button>
+                            <button class="btn-secondary" onclick="lockEnrollment()">
+                                🔒 Lock
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activity Log -->
+            <div class="card">
+                <h2>📋 Activity Log</h2>
+                
+                <!-- Stats Row -->
+                <div class="stats-row">
+                    <div class="stat-card success">
+                        <div class="stat-value" id="statGranted">0</div>
+                        <div class="stat-label">Access Granted</div>
+                    </div>
+                    <div class="stat-card danger">
+                        <div class="stat-value" id="statDenied">0</div>
+                        <div class="stat-label">Access Denied</div>
+                    </div>
+                    <div class="stat-card purple">
+                        <div class="stat-value" id="statPerimeter">0</div>
+                        <div class="stat-label">Perimeter Alerts</div>
+                    </div>
+                    <div class="stat-card info">
+                        <div class="stat-value" id="statTotal">0</div>
+                        <div class="stat-label">Total Events</div>
+                    </div>
+                </div>
+                
+                <div class="controls" style="margin-bottom: 15px;">
+                    <button class="btn-secondary" onclick="clearLog()" style="flex: 0;">
+                        🗑️ Clear Log
+                    </button>
+                    <button class="btn-secondary" onclick="exportLog()" style="flex: 0;">
+                        📥 Export
+                    </button>
+                </div>
+                
+                <div class="activity-log" id="accessLog">
+                    <div class="log-entry info">
+                        <span class="log-icon">🚀</span>
+                        <span class="log-message">System initialized</span>
+                        <span class="time" id="initTime"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Enrollment Modal -->
+    <div id="enrollModal" class="modal">
+        <div class="modal-content">
+            <h3>Enroll New Face</h3>
+            <div class="form-group">
+                <label>Name</label>
+                <input type="text" id="enrollName" placeholder="Enter person's name">
+            </div>
+            <div class="form-group">
+                <label>Face Image</label>
+                <input type="file" id="enrollImage" accept="image/*">
+            </div>
+            <p style="text-align: center; margin: 15px 0; opacity: 0.7;">- OR -</p>
+            <div class="controls">
+                <button class="btn-primary" onclick="enrollFromCamera()">
+                    📸 Capture from Camera
+                </button>
+            </div>
+            <div class="controls" style="margin-top: 20px;">
+                <button class="btn-success" onclick="submitEnrollment()">
+                    ✓ Enroll
+                </button>
+                <button class="btn-secondary" onclick="hideEnrollModal()">
+                    ✗ Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Configuration
+        const ADMIN_PASSWORD = '12345';
+        
+        // Statistics tracking
+        let stats = {
+            granted: 0,
+            denied: 0,
+            perimeter: 0,
+            total: 0
+        };
+        
+        // WebSocket connection
+        const socket = io();
+        
+        // Set initialization time
+        document.getElementById('initTime').textContent = new Date().toLocaleTimeString();
+        
+        // Update entrance camera frame periodically (through Flask server)
+        setInterval(() => {
+            const img = document.getElementById('entranceCameraFrame');
+            img.src = '/api/capture?' + new Date().getTime();
+        }, 2000);
+        
+        // Update perimeter camera frame periodically (through Flask server)
+        setInterval(() => {
+            const img = document.getElementById('perimeterCameraFrame');
+            img.src = '/api/perimeter/capture?' + new Date().getTime();
+        }, 1000);
+        
+        // Socket event handlers
+        socket.on('connect', () => {
+            console.log('Connected to server');
+            addLogEntry('info', '🔗', 'Connected to security server', '');
+            fetchStatus();
+            fetchAccessLog();
+        });
+        
+        socket.on('disconnect', () => {
+            addLogEntry('denied', '⚠️', 'Disconnected from server', '');
+        });
+        
+        socket.on('status_update', (data) => {
+            updateUI(data);
+        });
+        
+        socket.on('access_granted', (data) => {
+            showAlert('granted', `✓ Access Granted: ${data.name}`);
+            addLogEntry('granted', '✓', `Access granted to ${data.name}`, `Confidence: ${data.confidence}%`);
+            stats.granted++;
+            stats.total++;
+            updateStats();
+            setTimeout(() => hideAlert(), 3000);
+        });
+        
+        socket.on('intruder_alert', (data) => {
+            showAlert('intruder', '⚠️ INTRUDER DETECTED!');
+            addLogEntry('denied', '🚨', 'Unknown person detected at entrance', `Confidence: ${data.confidence}%`);
+            stats.denied++;
+            stats.total++;
+            updateStats();
+            playAlarmSound();
+        });
+        
+        socket.on('perimeter_alert', (data) => {
+            showAlert('perimeter-alert', '🛡️ PERIMETER BREACH DETECTED!');
+            addLogEntry('perimeter', '🛡️', 'Motion detected at perimeter fence', data.location || '');
+            stats.perimeter++;
+            stats.total++;
+            updateStats();
+            document.getElementById('perimeterStatusText').textContent = 'ALERT!';
+            document.getElementById('perimeterStatusText').style.color = '#ff4444';
+            playAlarmSound();
+            
+            setTimeout(() => {
+                document.getElementById('perimeterStatusText').textContent = 'Secure';
+                document.getElementById('perimeterStatusText').style.color = '#00ff88';
+            }, 10000);
+        });
+        
+        // Password Protection Functions
+        function checkPassword() {
+            const password = document.getElementById('adminPassword').value;
+            if (password === ADMIN_PASSWORD) {
+                document.getElementById('passwordGate').style.display = 'none';
+                document.getElementById('enrollmentSection').classList.add('unlocked');
+                addLogEntry('info', '🔓', 'Admin access granted', '');
+            } else {
+                alert('Incorrect password');
+                document.getElementById('adminPassword').value = '';
+                addLogEntry('denied', '🔐', 'Failed admin login attempt', '');
+            }
+        }
+        
+        function lockEnrollment() {
+            document.getElementById('passwordGate').style.display = 'block';
+            document.getElementById('enrollmentSection').classList.remove('unlocked');
+            document.getElementById('adminPassword').value = '';
+            addLogEntry('info', '🔒', 'Admin access locked', '');
+        }
+        
+        // UI Update Functions
+        function updateUI(data) {
+            // Monitoring status
+            const monitorText = document.getElementById('monitoringText');
+            const btnStart = document.getElementById('btnStartMonitor');
+            const btnStop = document.getElementById('btnStopMonitor');
+            
+            if (data.monitoring) {
+                monitorText.textContent = 'Active';
+                btnStart.style.display = 'none';
+                btnStop.style.display = 'block';
+            } else {
+                monitorText.textContent = 'Stopped';
+                btnStart.style.display = 'block';
+                btnStop.style.display = 'none';
+            }
+            
+            // Door status
+            const doorStatus = document.getElementById('doorStatus');
+            const doorText = document.getElementById('doorText');
+            
+            if (data.door_unlocked) {
+                doorStatus.className = 'status-indicator status-door-unlocked';
+                doorText.textContent = 'Unlocked';
+            } else {
+                doorStatus.className = 'status-indicator status-door-locked';
+                doorText.textContent = 'Locked';
+            }
+            
+            // Alarm status
+            const alarmStatus = document.getElementById('alarmStatus');
+            if (data.alarm_active) {
+                alarmStatus.style.display = 'flex';
+                alarmStatus.className = 'status-indicator status-alarm';
+            } else {
+                alarmStatus.style.display = 'none';
+            }
+            
+            // Recognition result
+            if (data.last_result) {
+                updateRecognitionResult(data.last_result);
+            }
+        }
+        
+        function updateRecognitionResult(result) {
+            const div = document.getElementById('recognitionResult');
+            const nameSpan = div.querySelector('.name');
+            const confSpan = div.querySelector('.confidence');
+            
+            if (result.authorized === true) {
+                div.className = 'recognition-result granted';
+                nameSpan.textContent = `✓ ${result.name}`;
+                confSpan.textContent = `Confidence: ${result.confidence}%`;
+            } else if (result.authorized === false) {
+                div.className = 'recognition-result denied';
+                nameSpan.textContent = '⚠️ Unknown Person';
+                confSpan.textContent = `Best match: ${result.confidence}%`;
+            } else {
+                div.className = 'recognition-result waiting';
+                nameSpan.textContent = 'Monitoring...';
+                confSpan.textContent = result.face_detected ? 'Processing face...' : 'No face detected';
+            }
+        }
+        
+        function updateStats() {
+            document.getElementById('statGranted').textContent = stats.granted;
+            document.getElementById('statDenied').textContent = stats.denied;
+            document.getElementById('statPerimeter').textContent = stats.perimeter;
+            document.getElementById('statTotal').textContent = stats.total;
+        }
+        
+        // API Functions
+        async function fetchStatus() {
+            try {
+                const response = await fetch('/api/status');
+                const data = await response.json();
+                updateUI(data);
+                updateKnownFaces(data.known_faces || []);
+            } catch (error) {
+                console.error('Failed to fetch status:', error);
+            }
+        }
+        
+        async function fetchAccessLog() {
+            try {
+                const response = await fetch('/api/log');
+                const log = await response.json();
+                log.reverse().forEach(entry => {
+                    const type = entry.event === 'access_granted' ? 'granted' : 'denied';
+                    const icon = entry.event === 'access_granted' ? '✓' : '🚨';
+                    const message = entry.event === 'access_granted' 
+                        ? `Access granted to ${entry.name}` 
+                        : 'Unknown person detected';
+                    addLogEntry(type, icon, message, `Confidence: ${(entry.confidence * 100).toFixed(1)}%`);
+                    
+                    if (entry.event === 'access_granted') stats.granted++;
+                    else stats.denied++;
+                    stats.total++;
+                });
+                updateStats();
+            } catch (error) {
+                console.error('Failed to fetch log:', error);
+            }
+        }
+        
+        async function startMonitoring() {
+            await fetch('/api/monitor/start', { method: 'POST' });
+            addLogEntry('info', '▶️', 'Face recognition monitoring started', '');
+        }
+        
+        async function stopMonitoring() {
+            await fetch('/api/monitor/stop', { method: 'POST' });
+            addLogEntry('info', '⏹️', 'Face recognition monitoring stopped', '');
+        }
+        
+        async function unlockDoor() {
+            await fetch('/api/door/unlock', { method: 'POST' });
+            addLogEntry('info', '🔓', 'Door manually unlocked', '');
+        }
+        
+        async function lockDoor() {
+            await fetch('/api/door/lock', { method: 'POST' });
+            addLogEntry('info', '🔒', 'Door manually locked', '');
+        }
+        
+        async function triggerAlarm() {
+            await fetch('/api/alarm/trigger', { method: 'POST' });
+            addLogEntry('denied', '🚨', 'Alarm manually triggered', '');
+        }
+        
+        async function stopAlarm() {
+            await fetch('/api/alarm/stop', { method: 'POST' });
+            hideAlert();
+            addLogEntry('info', '🔕', 'Alarm stopped', '');
+        }
+        
+        // Log Functions
+        function addLogEntry(type, icon, message, details) {
+            const container = document.getElementById('accessLog');
+            const time = new Date().toLocaleTimeString();
+            
+            const entry = document.createElement('div');
+            entry.className = `log-entry ${type}`;
+            entry.innerHTML = `
+                <span class="log-icon">${icon}</span>
+                <div class="log-message">
+                    ${message}
+                    ${details ? `<div class="log-details">${details}</div>` : ''}
+                </div>
+                <span class="time">${time}</span>
+            `;
+            
+            // Insert after the first entry (system initialized)
+            const firstEntry = container.querySelector('.log-entry');
+            if (firstEntry && firstEntry.nextSibling) {
+                container.insertBefore(entry, firstEntry.nextSibling);
+            } else {
+                container.appendChild(entry);
+            }
+        }
+        
+        function clearLog() {
+            if (confirm('Clear all log entries?')) {
+                const container = document.getElementById('accessLog');
+                container.innerHTML = `
+                    <div class="log-entry info">
+                        <span class="log-icon">🗑️</span>
+                        <span class="log-message">Log cleared</span>
+                        <span class="time">${new Date().toLocaleTimeString()}</span>
+                    </div>
+                `;
+                stats = { granted: 0, denied: 0, perimeter: 0, total: 0 };
+                updateStats();
+            }
+        }
+        
+        function exportLog() {
+            const container = document.getElementById('accessLog');
+            const entries = container.querySelectorAll('.log-entry');
+            let csvContent = 'Time,Type,Message,Details\n';
+            
+            entries.forEach(entry => {
+                const time = entry.querySelector('.time')?.textContent || '';
+                const message = entry.querySelector('.log-message')?.textContent?.trim() || '';
+                const type = entry.classList.contains('granted') ? 'Granted' :
+                            entry.classList.contains('denied') ? 'Denied' :
+                            entry.classList.contains('perimeter') ? 'Perimeter' : 'Info';
+                csvContent += `"${time}","${type}","${message.replace(/"/g, '""')}"\n`;
+            });
+            
+            const blob = new Blob([csvContent], { type: 'text/csv' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `security_log_${new Date().toISOString().slice(0,10)}.csv`;
+            a.click();
+            
+            addLogEntry('info', '📥', 'Log exported', '');
+        }
+        
+        // Enrollment Functions
+        function showEnrollModal() {
+            document.getElementById('enrollModal').classList.add('active');
+        }
+        
+        function hideEnrollModal() {
+            document.getElementById('enrollModal').classList.remove('active');
+            document.getElementById('enrollName').value = '';
+            document.getElementById('enrollImage').value = '';
+        }
+        
+        async function submitEnrollment() {
+            const name = document.getElementById('enrollName').value.trim();
+            const imageFile = document.getElementById('enrollImage').files[0];
+            
+            if (!name) {
+                alert('Please enter a name');
+                return;
+            }
+            
+            const formData = new FormData();
+            formData.append('name', name);
+            
+            if (imageFile) {
+                formData.append('image', imageFile);
+            } else {
+                formData.append('capture', 'true');
+            }
+            
+            const response = await fetch('/api/enroll', {
+                method: 'POST',
+                body: formData
+            });
+            
+            const result = await response.json();
+            
+            if (result.success) {
+                alert(`Successfully enrolled: ${name}`);
+                addLogEntry('info', '👤', `New face enrolled: ${name}`, '');
+                hideEnrollModal();
+                fetchStatus();
+            } else {
+                alert(`Enrollment failed: ${result.error}`);
+            }
+        }
+        
+        async function enrollFromCamera() {
+            const name = document.getElementById('enrollName').value.trim();
+            if (!name) {
+                alert('Please enter a name first');
+                return;
+            }
+            
+            const formData = new FormData();
+            formData.append('name', name);
+            formData.append('capture', 'true');
+            
+            const response = await fetch('/api/enroll', {
+                method: 'POST',
+                body: formData
+            });
+            
+            const result = await response.json();
+            
+            if (result.success) {
+                alert(`Successfully enrolled: ${name}`);
+                addLogEntry('info', '👤', `New face enrolled: ${name}`, '');
+                hideEnrollModal();
+                fetchStatus();
+            } else {
+                alert(`Enrollment failed: ${result.error}`);
+            }
+        }
+        
+        function updateKnownFaces(faces) {
+            const container = document.getElementById('knownFaces');
+            container.innerHTML = faces.map(name => `
+                <div class="face-tag">
+                    <span>👤 ${name}</span>
+                    <span class="delete" onclick="deleteFace('${name}')">&times;</span>
+                </div>
+            `).join('');
+            
+            if (faces.length === 0) {
+                container.innerHTML = '<p style="opacity: 0.6;">No faces enrolled yet</p>';
+            }
+        }
+        
+        async function deleteFace(name) {
+            if (confirm(`Remove ${name} from enrolled faces?`)) {
+                await fetch(`/api/faces/${name}`, { method: 'DELETE' });
+                addLogEntry('info', '🗑️', `Face removed: ${name}`, '');
+                fetchStatus();
+            }
+        }
+        
+        // Alert Functions
+        function showAlert(type, message) {
+            const banner = document.getElementById('alertBanner');
+            banner.textContent = message;
+            banner.className = `alert-banner ${type}`;
+        }
+        
+        function hideAlert() {
+            const banner = document.getElementById('alertBanner');
+            banner.className = 'alert-banner';
+        }
+        
+        function playAlarmSound() {
+            try {
+                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+                
+                oscillator.frequency.value = 800;
+                oscillator.type = 'square';
+                gainNode.gain.value = 0.3;
+                
+                oscillator.start();
+                
+                let high = true;
+                const interval = setInterval(() => {
+                    oscillator.frequency.value = high ? 800 : 600;
+                    high = !high;
+                }, 200);
+                
+                setTimeout(() => {
+                    clearInterval(interval);
+                    oscillator.stop();
+                }, 3000);
+            } catch (e) {
+                console.log('Audio not available');
+            }
+        }
+        
+        // Initial load
+        fetchStatus();
+        fetchAccessLog();
+    </script>
+</body>
+</html>

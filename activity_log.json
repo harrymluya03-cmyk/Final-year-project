@@ -1,0 +1,4839 @@
+[
+  {
+    "id": 499,
+    "timestamp": "2026-01-18T15:55:05.212687",
+    "time": "15:55:05",
+    "date": "2026-01-18",
+    "type": "relay",
+    "message": "Door Lock - Success",
+    "details": {}
+  },
+  {
+    "id": 498,
+    "timestamp": "2026-01-18T15:55:01.743781",
+    "time": "15:55:01",
+    "date": "2026-01-18",
+    "type": "relay",
+    "message": "Door Lock - Success",
+    "details": {}
+  },
+  {
+    "id": 497,
+    "timestamp": "2026-01-18T15:55:00.082422",
+    "time": "15:55:00",
+    "date": "2026-01-18",
+    "type": "relay",
+    "message": "Door Unlock - Success",
+    "details": {}
+  },
+  {
+    "id": 496,
+    "timestamp": "2026-01-18T15:54:46.157321",
+    "time": "15:54:46",
+    "date": "2026-01-18",
+    "type": "relay",
+    "message": "Door Lock - Success",
+    "details": {}
+  },
+  {
+    "id": 495,
+    "timestamp": "2026-01-18T15:54:42.677399",
+    "time": "15:54:42",
+    "date": "2026-01-18",
+    "type": "relay",
+    "message": "Door Lock - Success",
+    "details": {}
+  },
+  {
+    "id": 494,
+    "timestamp": "2026-01-18T15:54:41.039340",
+    "time": "15:54:41",
+    "date": "2026-01-18",
+    "type": "relay",
+    "message": "Door Unlock - Success",
+    "details": {}
+  },
+  {
+    "id": 493,
+    "timestamp": "2026-01-18T15:54:40.924545",
+    "time": "15:54:40",
+    "date": "2026-01-18",
+    "type": "access_granted",
+    "message": "Access granted: willy",
+    "details": {
+      "confidence": "40.41%"
+    }
+  },
+  {
+    "id": 492,
+    "timestamp": "2026-01-18T15:54:40.849839",
+    "time": "15:54:40",
+    "date": "2026-01-18",
+    "type": "relay",
+    "message": "Door Lock - Success",
+    "details": {}
+  },
+  {
+    "id": 491,
+    "timestamp": "2026-01-18T15:54:39.180471",
+    "time": "15:54:39",
+    "date": "2026-01-18",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "34.01%"
+    }
+  },
+  {
+    "id": 490,
+    "timestamp": "2026-01-18T15:54:37.554491",
+    "time": "15:54:37",
+    "date": "2026-01-18",
+    "type": "relay",
+    "message": "Door Unlock - Success",
+    "details": {}
+  },
+  {
+    "id": 489,
+    "timestamp": "2026-01-18T15:54:37.351950",
+    "time": "15:54:37",
+    "date": "2026-01-18",
+    "type": "access_granted",
+    "message": "Access granted: collins",
+    "details": {
+      "confidence": "36.80%"
+    }
+  },
+  {
+    "id": 488,
+    "timestamp": "2026-01-18T15:54:35.729057",
+    "time": "15:54:35",
+    "date": "2026-01-18",
+    "type": "relay",
+    "message": "Door Unlock - Success",
+    "details": {}
+  },
+  {
+    "id": 487,
+    "timestamp": "2026-01-18T15:54:35.578663",
+    "time": "15:54:35",
+    "date": "2026-01-18",
+    "type": "access_granted",
+    "message": "Access granted: collins",
+    "details": {
+      "confidence": "37.77%"
+    }
+  },
+  {
+    "id": 486,
+    "timestamp": "2026-01-18T15:54:29.572290",
+    "time": "15:54:29",
+    "date": "2026-01-18",
+    "type": "relay",
+    "message": "Door Lock - Success",
+    "details": {}
+  },
+  {
+    "id": 485,
+    "timestamp": "2026-01-18T15:54:27.967364",
+    "time": "15:54:27",
+    "date": "2026-01-18",
+    "type": "system",
+    "message": "Alert cleared",
+    "details": {}
+  },
+  {
+    "id": 484,
+    "timestamp": "2026-01-18T15:54:26.072024",
+    "time": "15:54:26",
+    "date": "2026-01-18",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "15.24%"
+    }
+  },
+  {
+    "id": 483,
+    "timestamp": "2026-01-18T15:54:24.442321",
+    "time": "15:54:24",
+    "date": "2026-01-18",
+    "type": "relay",
+    "message": "Door Unlock - Success",
+    "details": {}
+  },
+  {
+    "id": 482,
+    "timestamp": "2026-01-18T15:54:24.353751",
+    "time": "15:54:24",
+    "date": "2026-01-18",
+    "type": "access_granted",
+    "message": "Access granted: willy",
+    "details": {
+      "confidence": "38.70%"
+    }
+  },
+  {
+    "id": 481,
+    "timestamp": "2026-01-18T15:54:21.132411",
+    "time": "15:54:21",
+    "date": "2026-01-18",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "29.72%"
+    }
+  },
+  {
+    "id": 480,
+    "timestamp": "2026-01-18T15:54:17.103683",
+    "time": "15:54:17",
+    "date": "2026-01-18",
+    "type": "relay",
+    "message": "Alarm OFF - Success",
+    "details": {}
+  },
+  {
+    "id": 479,
+    "timestamp": "2026-01-18T15:54:17.074369",
+    "time": "15:54:17",
+    "date": "2026-01-18",
+    "type": "relay",
+    "message": "Door Lock - Success",
+    "details": {}
+  },
+  {
+    "id": 478,
+    "timestamp": "2026-01-18T15:54:15.446075",
+    "time": "15:54:15",
+    "date": "2026-01-18",
+    "type": "relay",
+    "message": "Alarm ON - Success",
+    "details": {}
+  },
+  {
+    "id": 477,
+    "timestamp": "2026-01-18T15:54:13.590288",
+    "time": "15:54:13",
+    "date": "2026-01-18",
+    "type": "relay",
+    "message": "Door Lock - Success",
+    "details": {}
+  },
+  {
+    "id": 476,
+    "timestamp": "2026-01-18T15:54:13.412195",
+    "time": "15:54:13",
+    "date": "2026-01-18",
+    "type": "relay",
+    "message": "Door Lock - Success",
+    "details": {}
+  },
+  {
+    "id": 475,
+    "timestamp": "2026-01-18T15:54:11.849942",
+    "time": "15:54:11",
+    "date": "2026-01-18",
+    "type": "relay",
+    "message": "Door Unlock - Success",
+    "details": {}
+  },
+  {
+    "id": 474,
+    "timestamp": "2026-01-18T15:54:10.124679",
+    "time": "15:54:10",
+    "date": "2026-01-18",
+    "type": "relay",
+    "message": "Door Lock - Success",
+    "details": {}
+  },
+  {
+    "id": 473,
+    "timestamp": "2026-01-18T15:54:08.493231",
+    "time": "15:54:08",
+    "date": "2026-01-18",
+    "type": "relay",
+    "message": "Door Unlock - Success",
+    "details": {}
+  },
+  {
+    "id": 472,
+    "timestamp": "2026-01-18T15:54:05.313041",
+    "time": "15:54:05",
+    "date": "2026-01-18",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "27.35%"
+    }
+  },
+  {
+    "id": 471,
+    "timestamp": "2026-01-18T15:54:02.742707",
+    "time": "15:54:02",
+    "date": "2026-01-18",
+    "type": "relay",
+    "message": "Alarm OFF - Success",
+    "details": {}
+  },
+  {
+    "id": 470,
+    "timestamp": "2026-01-18T15:54:01.305919",
+    "time": "15:54:01",
+    "date": "2026-01-18",
+    "type": "relay",
+    "message": "Alarm ON - Success",
+    "details": {}
+  },
+  {
+    "id": 469,
+    "timestamp": "2026-01-18T15:54:00.558544",
+    "time": "15:54:00",
+    "date": "2026-01-18",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "28.98%"
+    }
+  },
+  {
+    "id": 468,
+    "timestamp": "2026-01-18T15:53:59.255773",
+    "time": "15:53:59",
+    "date": "2026-01-18",
+    "type": "relay",
+    "message": "Alarm OFF - Success",
+    "details": {}
+  },
+  {
+    "id": 467,
+    "timestamp": "2026-01-18T15:53:57.421906",
+    "time": "15:53:57",
+    "date": "2026-01-18",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "35.73%"
+    }
+  },
+  {
+    "id": 466,
+    "timestamp": "2026-01-18T15:53:55.816913",
+    "time": "15:53:55",
+    "date": "2026-01-18",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "35.59%"
+    }
+  },
+  {
+    "id": 465,
+    "timestamp": "2026-01-18T15:53:54.210315",
+    "time": "15:53:54",
+    "date": "2026-01-18",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "29.05%"
+    }
+  },
+  {
+    "id": 464,
+    "timestamp": "2026-01-18T15:53:52.606784",
+    "time": "15:53:52",
+    "date": "2026-01-18",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "21.18%"
+    }
+  },
+  {
+    "id": 463,
+    "timestamp": "2026-01-18T15:53:52.175972",
+    "time": "15:53:52",
+    "date": "2026-01-18",
+    "type": "system",
+    "message": "Alert cleared",
+    "details": {}
+  },
+  {
+    "id": 462,
+    "timestamp": "2026-01-18T15:53:50.994620",
+    "time": "15:53:50",
+    "date": "2026-01-18",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "27.73%"
+    }
+  },
+  {
+    "id": 461,
+    "timestamp": "2026-01-18T15:53:49.364934",
+    "time": "15:53:49",
+    "date": "2026-01-18",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "34.96%"
+    }
+  },
+  {
+    "id": 460,
+    "timestamp": "2026-01-18T15:53:47.765062",
+    "time": "15:53:47",
+    "date": "2026-01-18",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "27.29%"
+    }
+  },
+  {
+    "id": 459,
+    "timestamp": "2026-01-18T15:53:46.179870",
+    "time": "15:53:46",
+    "date": "2026-01-18",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "29.58%"
+    }
+  },
+  {
+    "id": 458,
+    "timestamp": "2026-01-18T15:53:40.830443",
+    "time": "15:53:40",
+    "date": "2026-01-18",
+    "type": "relay",
+    "message": "Alarm ON - Success",
+    "details": {}
+  },
+  {
+    "id": 457,
+    "timestamp": "2026-01-18T15:53:38.324231",
+    "time": "15:53:38",
+    "date": "2026-01-18",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "24.65%"
+    }
+  },
+  {
+    "id": 456,
+    "timestamp": "2026-01-18T15:53:33.451860",
+    "time": "15:53:33",
+    "date": "2026-01-18",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "21.74%"
+    }
+  },
+  {
+    "id": 455,
+    "timestamp": "2026-01-18T15:53:17.737972",
+    "time": "15:53:17",
+    "date": "2026-01-18",
+    "type": "relay",
+    "message": "Door Lock - Success",
+    "details": {}
+  },
+  {
+    "id": 454,
+    "timestamp": "2026-01-18T15:53:12.770275",
+    "time": "15:53:12",
+    "date": "2026-01-18",
+    "type": "relay",
+    "message": "Door Lock - Success",
+    "details": {}
+  },
+  {
+    "id": 453,
+    "timestamp": "2026-01-18T15:53:12.564332",
+    "time": "15:53:12",
+    "date": "2026-01-18",
+    "type": "relay",
+    "message": "Door Unlock - Success",
+    "details": {}
+  },
+  {
+    "id": 452,
+    "timestamp": "2026-01-18T15:53:12.439133",
+    "time": "15:53:12",
+    "date": "2026-01-18",
+    "type": "access_granted",
+    "message": "Access granted: willy",
+    "details": {
+      "confidence": "45.22%"
+    }
+  },
+  {
+    "id": 451,
+    "timestamp": "2026-01-18T15:53:10.924045",
+    "time": "15:53:10",
+    "date": "2026-01-18",
+    "type": "relay",
+    "message": "Door Lock - Success",
+    "details": {}
+  },
+  {
+    "id": 450,
+    "timestamp": "2026-01-18T15:53:09.283745",
+    "time": "15:53:09",
+    "date": "2026-01-18",
+    "type": "relay",
+    "message": "Door Lock - Success",
+    "details": {}
+  },
+  {
+    "id": 449,
+    "timestamp": "2026-01-18T15:53:07.661220",
+    "time": "15:53:07",
+    "date": "2026-01-18",
+    "type": "relay",
+    "message": "Door Unlock - Success",
+    "details": {}
+  },
+  {
+    "id": 448,
+    "timestamp": "2026-01-18T15:53:07.457395",
+    "time": "15:53:07",
+    "date": "2026-01-18",
+    "type": "access_granted",
+    "message": "Access granted: collins",
+    "details": {
+      "confidence": "41.36%"
+    }
+  },
+  {
+    "id": 447,
+    "timestamp": "2026-01-18T15:53:05.801443",
+    "time": "15:53:05",
+    "date": "2026-01-18",
+    "type": "relay",
+    "message": "Door Unlock - Success",
+    "details": {}
+  },
+  {
+    "id": 446,
+    "timestamp": "2026-01-18T15:53:05.692234",
+    "time": "15:53:05",
+    "date": "2026-01-18",
+    "type": "access_granted",
+    "message": "Access granted: collins",
+    "details": {
+      "confidence": "45.79%"
+    }
+  },
+  {
+    "id": 445,
+    "timestamp": "2026-01-18T15:53:03.983560",
+    "time": "15:53:03",
+    "date": "2026-01-18",
+    "type": "relay",
+    "message": "Door Unlock - Success",
+    "details": {}
+  },
+  {
+    "id": 444,
+    "timestamp": "2026-01-18T15:53:03.817088",
+    "time": "15:53:03",
+    "date": "2026-01-18",
+    "type": "access_granted",
+    "message": "Access granted: collins",
+    "details": {
+      "confidence": "45.27%"
+    }
+  },
+  {
+    "id": 443,
+    "timestamp": "2026-01-18T15:52:06.419938",
+    "time": "15:52:06",
+    "date": "2026-01-18",
+    "type": "relay",
+    "message": "Door Lock - Success",
+    "details": {}
+  },
+  {
+    "id": 442,
+    "timestamp": "2026-01-18T15:52:06.338429",
+    "time": "15:52:06",
+    "date": "2026-01-18",
+    "type": "system",
+    "message": "Alert cleared",
+    "details": {}
+  },
+  {
+    "id": 441,
+    "timestamp": "2026-01-18T15:52:04.655199",
+    "time": "15:52:04",
+    "date": "2026-01-18",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "34.62%"
+    }
+  },
+  {
+    "id": 440,
+    "timestamp": "2026-01-18T15:52:02.982971",
+    "time": "15:52:02",
+    "date": "2026-01-18",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "31.01%"
+    }
+  },
+  {
+    "id": 439,
+    "timestamp": "2026-01-18T15:52:02.960590",
+    "time": "15:52:02",
+    "date": "2026-01-18",
+    "type": "relay",
+    "message": "Door Lock - Success",
+    "details": {}
+  },
+  {
+    "id": 438,
+    "timestamp": "2026-01-18T15:52:01.291827",
+    "time": "15:52:01",
+    "date": "2026-01-18",
+    "type": "relay",
+    "message": "Door Unlock - Success",
+    "details": {}
+  },
+  {
+    "id": 437,
+    "timestamp": "2026-01-18T15:52:01.149422",
+    "time": "15:52:01",
+    "date": "2026-01-18",
+    "type": "access_granted",
+    "message": "Access granted: collins",
+    "details": {
+      "confidence": "44.60%"
+    }
+  },
+  {
+    "id": 436,
+    "timestamp": "2026-01-18T15:52:01.116350",
+    "time": "15:52:01",
+    "date": "2026-01-18",
+    "type": "relay",
+    "message": "Door Lock - Success",
+    "details": {}
+  },
+  {
+    "id": 435,
+    "timestamp": "2026-01-18T15:51:59.472742",
+    "time": "15:51:59",
+    "date": "2026-01-18",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "31.34%"
+    }
+  },
+  {
+    "id": 434,
+    "timestamp": "2026-01-18T15:51:57.801528",
+    "time": "15:51:57",
+    "date": "2026-01-18",
+    "type": "relay",
+    "message": "Door Unlock - Success",
+    "details": {}
+  },
+  {
+    "id": 433,
+    "timestamp": "2026-01-18T15:51:57.608983",
+    "time": "15:51:57",
+    "date": "2026-01-18",
+    "type": "access_granted",
+    "message": "Access granted: collins",
+    "details": {
+      "confidence": "44.32%"
+    }
+  },
+  {
+    "id": 432,
+    "timestamp": "2026-01-18T15:51:55.970226",
+    "time": "15:51:55",
+    "date": "2026-01-18",
+    "type": "relay",
+    "message": "Door Unlock - Success",
+    "details": {}
+  },
+  {
+    "id": 431,
+    "timestamp": "2026-01-18T15:51:55.851102",
+    "time": "15:51:55",
+    "date": "2026-01-18",
+    "type": "access_granted",
+    "message": "Access granted: collins",
+    "details": {
+      "confidence": "39.64%"
+    }
+  },
+  {
+    "id": 430,
+    "timestamp": "2026-01-18T15:51:54.232609",
+    "time": "15:51:54",
+    "date": "2026-01-18",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "25.74%"
+    }
+  },
+  {
+    "id": 429,
+    "timestamp": "2026-01-18T15:51:49.434788",
+    "time": "15:51:49",
+    "date": "2026-01-18",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "27.87%"
+    }
+  },
+  {
+    "id": 428,
+    "timestamp": "2026-01-18T15:51:38.364964",
+    "time": "15:51:38",
+    "date": "2026-01-18",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "35.47%"
+    }
+  },
+  {
+    "id": 427,
+    "timestamp": "2026-01-18T15:50:33.433821",
+    "time": "15:50:33",
+    "date": "2026-01-18",
+    "type": "relay",
+    "message": "Alarm OFF - Success",
+    "details": {}
+  },
+  {
+    "id": 426,
+    "timestamp": "2026-01-18T15:50:27.891701",
+    "time": "15:50:27",
+    "date": "2026-01-18",
+    "type": "relay",
+    "message": "Door Lock - Success",
+    "details": {}
+  },
+  {
+    "id": 425,
+    "timestamp": "2026-01-18T15:50:26.680190",
+    "time": "15:50:26",
+    "date": "2026-01-18",
+    "type": "relay",
+    "message": "Alarm ON - Success",
+    "details": {}
+  },
+  {
+    "id": 424,
+    "timestamp": "2026-01-18T15:50:22.790380",
+    "time": "15:50:22",
+    "date": "2026-01-18",
+    "type": "relay",
+    "message": "Door Unlock - Success",
+    "details": {}
+  },
+  {
+    "id": 423,
+    "timestamp": "2026-01-18T15:49:28.567051",
+    "time": "15:49:28",
+    "date": "2026-01-18",
+    "type": "system",
+    "message": "Perimeter monitoring started",
+    "details": {}
+  },
+  {
+    "id": 422,
+    "timestamp": "2026-01-18T15:49:28.550648",
+    "time": "15:49:28",
+    "date": "2026-01-18",
+    "type": "system",
+    "message": "Entrance monitoring started",
+    "details": {}
+  },
+  {
+    "id": 421,
+    "timestamp": "2026-01-18T15:49:28.532486",
+    "time": "15:49:28",
+    "date": "2026-01-18",
+    "type": "system",
+    "message": "Security system started",
+    "details": {}
+  },
+  {
+    "id": 420,
+    "timestamp": "2026-01-18T15:49:28.518400",
+    "time": "15:49:28",
+    "date": "2026-01-18",
+    "type": "system",
+    "message": "Face recognition initialized",
+    "details": {
+      "faces_loaded": 5
+    }
+  },
+  {
+    "id": 419,
+    "timestamp": "2026-01-18T15:12:38.192373",
+    "time": "15:12:38",
+    "date": "2026-01-18",
+    "type": "relay",
+    "message": "Door Lock - Success",
+    "details": {}
+  },
+  {
+    "id": 418,
+    "timestamp": "2026-01-18T15:12:33.078478",
+    "time": "15:12:33",
+    "date": "2026-01-18",
+    "type": "relay",
+    "message": "Door Unlock - Success",
+    "details": {}
+  },
+  {
+    "id": 417,
+    "timestamp": "2026-01-18T15:12:14.352918",
+    "time": "15:12:14",
+    "date": "2026-01-18",
+    "type": "system",
+    "message": "Faces panel unlocked with PIN",
+    "details": {}
+  },
+  {
+    "id": 416,
+    "timestamp": "2026-01-18T15:11:34.722516",
+    "time": "15:11:34",
+    "date": "2026-01-18",
+    "type": "relay",
+    "message": "Door Lock - Success",
+    "details": {}
+  },
+  {
+    "id": 415,
+    "timestamp": "2026-01-18T15:11:29.391503",
+    "time": "15:11:29",
+    "date": "2026-01-18",
+    "type": "relay",
+    "message": "Door Unlock - Success",
+    "details": {}
+  },
+  {
+    "id": 414,
+    "timestamp": "2026-01-18T15:11:29.112264",
+    "time": "15:11:29",
+    "date": "2026-01-18",
+    "type": "access_granted",
+    "message": "Access granted: harry.jpg",
+    "details": {
+      "confidence": "55.06%"
+    }
+  },
+  {
+    "id": 413,
+    "timestamp": "2026-01-18T15:11:27.471129",
+    "time": "15:11:27",
+    "date": "2026-01-18",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "29.43%"
+    }
+  },
+  {
+    "id": 412,
+    "timestamp": "2026-01-18T15:11:14.615143",
+    "time": "15:11:14",
+    "date": "2026-01-18",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "24.44%"
+    }
+  },
+  {
+    "id": 411,
+    "timestamp": "2026-01-18T15:11:13.020801",
+    "time": "15:11:13",
+    "date": "2026-01-18",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "34.48%"
+    }
+  },
+  {
+    "id": 410,
+    "timestamp": "2026-01-18T15:11:11.377068",
+    "time": "15:11:11",
+    "date": "2026-01-18",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "24.70%"
+    }
+  },
+  {
+    "id": 409,
+    "timestamp": "2026-01-18T15:11:09.691608",
+    "time": "15:11:09",
+    "date": "2026-01-18",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "15.30%"
+    }
+  },
+  {
+    "id": 408,
+    "timestamp": "2026-01-18T15:11:08.026701",
+    "time": "15:11:08",
+    "date": "2026-01-18",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "25.15%"
+    }
+  },
+  {
+    "id": 407,
+    "timestamp": "2026-01-18T15:10:12.885847",
+    "time": "15:10:12",
+    "date": "2026-01-18",
+    "type": "system",
+    "message": "Perimeter monitoring started",
+    "details": {}
+  },
+  {
+    "id": 406,
+    "timestamp": "2026-01-18T15:10:12.868125",
+    "time": "15:10:12",
+    "date": "2026-01-18",
+    "type": "system",
+    "message": "Entrance monitoring started",
+    "details": {}
+  },
+  {
+    "id": 405,
+    "timestamp": "2026-01-18T15:10:12.856432",
+    "time": "15:10:12",
+    "date": "2026-01-18",
+    "type": "system",
+    "message": "Security system started",
+    "details": {}
+  },
+  {
+    "id": 404,
+    "timestamp": "2026-01-18T15:10:12.841824",
+    "time": "15:10:12",
+    "date": "2026-01-18",
+    "type": "system",
+    "message": "Face recognition initialized",
+    "details": {
+      "faces_loaded": 5
+    }
+  },
+  {
+    "id": 403,
+    "timestamp": "2026-01-18T15:08:51.600019",
+    "time": "15:08:51",
+    "date": "2026-01-18",
+    "type": "system",
+    "message": "Perimeter monitoring started",
+    "details": {}
+  },
+  {
+    "id": 402,
+    "timestamp": "2026-01-18T15:08:51.578159",
+    "time": "15:08:51",
+    "date": "2026-01-18",
+    "type": "system",
+    "message": "Entrance monitoring started",
+    "details": {}
+  },
+  {
+    "id": 401,
+    "timestamp": "2026-01-18T15:08:51.558130",
+    "time": "15:08:51",
+    "date": "2026-01-18",
+    "type": "system",
+    "message": "Security system started",
+    "details": {}
+  },
+  {
+    "id": 400,
+    "timestamp": "2026-01-18T15:08:51.547133",
+    "time": "15:08:51",
+    "date": "2026-01-18",
+    "type": "system",
+    "message": "Face recognition initialized",
+    "details": {
+      "faces_loaded": 5
+    }
+  },
+  {
+    "id": 399,
+    "timestamp": "2026-01-18T15:08:51.536676",
+    "time": "15:08:51",
+    "date": "2026-01-18",
+    "type": "face_enrolled",
+    "message": "Enrolled: harry3",
+    "details": {}
+  },
+  {
+    "id": 398,
+    "timestamp": "2026-01-18T15:08:51.311760",
+    "time": "15:08:51",
+    "date": "2026-01-18",
+    "type": "face_enrolled",
+    "message": "Enrolled: harry.jpg",
+    "details": {}
+  },
+  {
+    "id": 397,
+    "timestamp": "2026-01-17T11:51:06.715292",
+    "time": "11:51:06",
+    "date": "2026-01-17",
+    "type": "error",
+    "message": "Door Lock failed: Connection timeout",
+    "details": {}
+  },
+  {
+    "id": 396,
+    "timestamp": "2026-01-17T11:51:04.897285",
+    "time": "11:51:04",
+    "date": "2026-01-17",
+    "type": "error",
+    "message": "Door Lock failed: Connection timeout",
+    "details": {}
+  },
+  {
+    "id": 395,
+    "timestamp": "2026-01-17T11:50:58.134248",
+    "time": "11:50:58",
+    "date": "2026-01-17",
+    "type": "relay",
+    "message": "Door Lock - Success",
+    "details": {}
+  },
+  {
+    "id": 394,
+    "timestamp": "2026-01-17T11:50:56.701026",
+    "time": "11:50:56",
+    "date": "2026-01-17",
+    "type": "relay",
+    "message": "Door Unlock - Success",
+    "details": {}
+  },
+  {
+    "id": 393,
+    "timestamp": "2026-01-17T11:50:56.469425",
+    "time": "11:50:56",
+    "date": "2026-01-17",
+    "type": "access_granted",
+    "message": "Access granted: harry",
+    "details": {
+      "confidence": "65.54%"
+    }
+  },
+  {
+    "id": 392,
+    "timestamp": "2026-01-17T11:50:56.310167",
+    "time": "11:50:56",
+    "date": "2026-01-17",
+    "type": "relay",
+    "message": "Door Lock - Success",
+    "details": {}
+  },
+  {
+    "id": 391,
+    "timestamp": "2026-01-17T11:50:54.869087",
+    "time": "11:50:54",
+    "date": "2026-01-17",
+    "type": "relay",
+    "message": "Door Unlock - Success",
+    "details": {}
+  },
+  {
+    "id": 390,
+    "timestamp": "2026-01-17T11:50:54.714640",
+    "time": "11:50:54",
+    "date": "2026-01-17",
+    "type": "access_granted",
+    "message": "Access granted: harry",
+    "details": {
+      "confidence": "74.85%"
+    }
+  },
+  {
+    "id": 389,
+    "timestamp": "2026-01-17T11:50:54.454175",
+    "time": "11:50:54",
+    "date": "2026-01-17",
+    "type": "relay",
+    "message": "Door Lock - Success",
+    "details": {}
+  },
+  {
+    "id": 388,
+    "timestamp": "2026-01-17T11:50:53.020750",
+    "time": "11:50:53",
+    "date": "2026-01-17",
+    "type": "relay",
+    "message": "Door Unlock - Success",
+    "details": {}
+  },
+  {
+    "id": 387,
+    "timestamp": "2026-01-17T11:50:52.858263",
+    "time": "11:50:52",
+    "date": "2026-01-17",
+    "type": "access_granted",
+    "message": "Access granted: harry",
+    "details": {
+      "confidence": "68.03%"
+    }
+  },
+  {
+    "id": 386,
+    "timestamp": "2026-01-17T11:50:52.603620",
+    "time": "11:50:52",
+    "date": "2026-01-17",
+    "type": "relay",
+    "message": "Door Lock - Success",
+    "details": {}
+  },
+  {
+    "id": 385,
+    "timestamp": "2026-01-17T11:50:51.171223",
+    "time": "11:50:51",
+    "date": "2026-01-17",
+    "type": "relay",
+    "message": "Door Unlock - Success",
+    "details": {}
+  },
+  {
+    "id": 384,
+    "timestamp": "2026-01-17T11:50:50.953391",
+    "time": "11:50:50",
+    "date": "2026-01-17",
+    "type": "access_granted",
+    "message": "Access granted: harry",
+    "details": {
+      "confidence": "70.30%"
+    }
+  },
+  {
+    "id": 383,
+    "timestamp": "2026-01-17T11:50:50.759464",
+    "time": "11:50:50",
+    "date": "2026-01-17",
+    "type": "relay",
+    "message": "Door Lock - Success",
+    "details": {}
+  },
+  {
+    "id": 382,
+    "timestamp": "2026-01-17T11:50:49.339028",
+    "time": "11:50:49",
+    "date": "2026-01-17",
+    "type": "relay",
+    "message": "Door Unlock - Success",
+    "details": {}
+  },
+  {
+    "id": 381,
+    "timestamp": "2026-01-17T11:50:49.151500",
+    "time": "11:50:49",
+    "date": "2026-01-17",
+    "type": "access_granted",
+    "message": "Access granted: harry",
+    "details": {
+      "confidence": "68.67%"
+    }
+  },
+  {
+    "id": 380,
+    "timestamp": "2026-01-17T11:50:48.933917",
+    "time": "11:50:48",
+    "date": "2026-01-17",
+    "type": "relay",
+    "message": "Door Lock - Success",
+    "details": {}
+  },
+  {
+    "id": 379,
+    "timestamp": "2026-01-17T11:50:47.504355",
+    "time": "11:50:47",
+    "date": "2026-01-17",
+    "type": "relay",
+    "message": "Door Unlock - Success",
+    "details": {}
+  },
+  {
+    "id": 378,
+    "timestamp": "2026-01-17T11:50:47.372314",
+    "time": "11:50:47",
+    "date": "2026-01-17",
+    "type": "access_granted",
+    "message": "Access granted: harry",
+    "details": {
+      "confidence": "72.13%"
+    }
+  },
+  {
+    "id": 377,
+    "timestamp": "2026-01-17T11:50:45.688623",
+    "time": "11:50:45",
+    "date": "2026-01-17",
+    "type": "relay",
+    "message": "Door Unlock - Success",
+    "details": {}
+  },
+  {
+    "id": 376,
+    "timestamp": "2026-01-17T11:50:45.503450",
+    "time": "11:50:45",
+    "date": "2026-01-17",
+    "type": "access_granted",
+    "message": "Access granted: harry",
+    "details": {
+      "confidence": "57.81%"
+    }
+  },
+  {
+    "id": 375,
+    "timestamp": "2026-01-17T11:50:43.950187",
+    "time": "11:50:43",
+    "date": "2026-01-17",
+    "type": "system",
+    "message": "Alert cleared",
+    "details": {}
+  },
+  {
+    "id": 374,
+    "timestamp": "2026-01-17T11:50:43.857686",
+    "time": "11:50:43",
+    "date": "2026-01-17",
+    "type": "relay",
+    "message": "Door Unlock - Success",
+    "details": {}
+  },
+  {
+    "id": 373,
+    "timestamp": "2026-01-17T11:50:43.814905",
+    "time": "11:50:43",
+    "date": "2026-01-17",
+    "type": "relay",
+    "message": "Door Lock - Success",
+    "details": {}
+  },
+  {
+    "id": 372,
+    "timestamp": "2026-01-17T11:50:43.766443",
+    "time": "11:50:43",
+    "date": "2026-01-17",
+    "type": "access_granted",
+    "message": "Access granted: harry",
+    "details": {
+      "confidence": "56.76%"
+    }
+  },
+  {
+    "id": 371,
+    "timestamp": "2026-01-17T11:50:42.015733",
+    "time": "11:50:42",
+    "date": "2026-01-17",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "27.16%"
+    }
+  },
+  {
+    "id": 370,
+    "timestamp": "2026-01-17T11:50:41.353275",
+    "time": "11:50:41",
+    "date": "2026-01-17",
+    "type": "relay",
+    "message": "Door Lock - Success",
+    "details": {}
+  },
+  {
+    "id": 369,
+    "timestamp": "2026-01-17T11:50:39.517717",
+    "time": "11:50:39",
+    "date": "2026-01-17",
+    "type": "relay",
+    "message": "Door Lock - Success",
+    "details": {}
+  },
+  {
+    "id": 368,
+    "timestamp": "2026-01-17T11:50:38.673650",
+    "time": "11:50:38",
+    "date": "2026-01-17",
+    "type": "relay",
+    "message": "Door Unlock - Success",
+    "details": {}
+  },
+  {
+    "id": 367,
+    "timestamp": "2026-01-17T11:50:38.547482",
+    "time": "11:50:38",
+    "date": "2026-01-17",
+    "type": "face_enrolled",
+    "message": "New face enrolled: harry",
+    "details": {}
+  },
+  {
+    "id": 366,
+    "timestamp": "2026-01-17T11:50:38.044985",
+    "time": "11:50:38",
+    "date": "2026-01-17",
+    "type": "access_granted",
+    "message": "Access granted: harry",
+    "details": {
+      "confidence": "52.42%"
+    }
+  },
+  {
+    "id": 365,
+    "timestamp": "2026-01-17T11:50:36.240029",
+    "time": "11:50:36",
+    "date": "2026-01-17",
+    "type": "relay",
+    "message": "Door Unlock - Success",
+    "details": {}
+  },
+  {
+    "id": 364,
+    "timestamp": "2026-01-17T11:50:36.008534",
+    "time": "11:50:36",
+    "date": "2026-01-17",
+    "type": "access_granted",
+    "message": "Access granted: harry",
+    "details": {
+      "confidence": "49.91%"
+    }
+  },
+  {
+    "id": 363,
+    "timestamp": "2026-01-17T11:50:34.186564",
+    "time": "11:50:34",
+    "date": "2026-01-17",
+    "type": "relay",
+    "message": "Door Unlock - Success",
+    "details": {}
+  },
+  {
+    "id": 362,
+    "timestamp": "2026-01-17T11:50:33.885787",
+    "time": "11:50:33",
+    "date": "2026-01-17",
+    "type": "access_granted",
+    "message": "Access granted: collins",
+    "details": {
+      "confidence": "38.38%"
+    }
+  },
+  {
+    "id": 361,
+    "timestamp": "2026-01-17T11:50:33.822914",
+    "time": "11:50:33",
+    "date": "2026-01-17",
+    "type": "relay",
+    "message": "Door Lock - Success",
+    "details": {}
+  },
+  {
+    "id": 360,
+    "timestamp": "2026-01-17T11:50:32.055817",
+    "time": "11:50:32",
+    "date": "2026-01-17",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "31.11%"
+    }
+  },
+  {
+    "id": 359,
+    "timestamp": "2026-01-17T11:50:31.726746",
+    "time": "11:50:31",
+    "date": "2026-01-17",
+    "type": "relay",
+    "message": "Door Lock - Success",
+    "details": {}
+  },
+  {
+    "id": 358,
+    "timestamp": "2026-01-17T11:50:29.889642",
+    "time": "11:50:29",
+    "date": "2026-01-17",
+    "type": "relay",
+    "message": "Door Lock - Success",
+    "details": {}
+  },
+  {
+    "id": 357,
+    "timestamp": "2026-01-17T11:50:28.660204",
+    "time": "11:50:28",
+    "date": "2026-01-17",
+    "type": "relay",
+    "message": "Door Unlock - Success",
+    "details": {}
+  },
+  {
+    "id": 356,
+    "timestamp": "2026-01-17T11:50:28.296551",
+    "time": "11:50:28",
+    "date": "2026-01-17",
+    "type": "access_granted",
+    "message": "Access granted: harry",
+    "details": {
+      "confidence": "37.56%"
+    }
+  },
+  {
+    "id": 355,
+    "timestamp": "2026-01-17T11:50:26.609499",
+    "time": "11:50:26",
+    "date": "2026-01-17",
+    "type": "relay",
+    "message": "Door Unlock - Success",
+    "details": {}
+  },
+  {
+    "id": 354,
+    "timestamp": "2026-01-17T11:50:26.457225",
+    "time": "11:50:26",
+    "date": "2026-01-17",
+    "type": "access_granted",
+    "message": "Access granted: harry",
+    "details": {
+      "confidence": "37.62%"
+    }
+  },
+  {
+    "id": 353,
+    "timestamp": "2026-01-17T11:50:24.774053",
+    "time": "11:50:24",
+    "date": "2026-01-17",
+    "type": "relay",
+    "message": "Door Unlock - Success",
+    "details": {}
+  },
+  {
+    "id": 352,
+    "timestamp": "2026-01-17T11:50:24.555355",
+    "time": "11:50:24",
+    "date": "2026-01-17",
+    "type": "access_granted",
+    "message": "Access granted: harry",
+    "details": {
+      "confidence": "45.42%"
+    }
+  },
+  {
+    "id": 351,
+    "timestamp": "2026-01-17T11:50:22.825075",
+    "time": "11:50:22",
+    "date": "2026-01-17",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "29.17%"
+    }
+  },
+  {
+    "id": 350,
+    "timestamp": "2026-01-17T11:50:21.092923",
+    "time": "11:50:21",
+    "date": "2026-01-17",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "23.27%"
+    }
+  },
+  {
+    "id": 349,
+    "timestamp": "2026-01-17T11:50:10.342083",
+    "time": "11:50:10",
+    "date": "2026-01-17",
+    "type": "system",
+    "message": "Faces panel unlocked with PIN",
+    "details": {}
+  },
+  {
+    "id": 348,
+    "timestamp": "2026-01-17T11:49:57.916216",
+    "time": "11:49:57",
+    "date": "2026-01-17",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "32.15%"
+    }
+  },
+  {
+    "id": 347,
+    "timestamp": "2026-01-17T11:49:56.323678",
+    "time": "11:49:56",
+    "date": "2026-01-17",
+    "type": "relay",
+    "message": "Door Lock - Success",
+    "details": {}
+  },
+  {
+    "id": 346,
+    "timestamp": "2026-01-17T11:49:56.191412",
+    "time": "11:49:56",
+    "date": "2026-01-17",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "31.98%"
+    }
+  },
+  {
+    "id": 345,
+    "timestamp": "2026-01-17T11:49:51.184124",
+    "time": "11:49:51",
+    "date": "2026-01-17",
+    "type": "relay",
+    "message": "Door Unlock - Success",
+    "details": {}
+  },
+  {
+    "id": 344,
+    "timestamp": "2026-01-17T11:49:50.919909",
+    "time": "11:49:50",
+    "date": "2026-01-17",
+    "type": "access_granted",
+    "message": "Access granted: harry",
+    "details": {
+      "confidence": "42.82%"
+    }
+  },
+  {
+    "id": 343,
+    "timestamp": "2026-01-17T11:49:49.226704",
+    "time": "11:49:49",
+    "date": "2026-01-17",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "35.15%"
+    }
+  },
+  {
+    "id": 342,
+    "timestamp": "2026-01-17T11:49:47.702493",
+    "time": "11:49:47",
+    "date": "2026-01-17",
+    "type": "relay",
+    "message": "Door Lock - Success",
+    "details": {}
+  },
+  {
+    "id": 341,
+    "timestamp": "2026-01-17T11:49:45.491238",
+    "time": "11:49:45",
+    "date": "2026-01-17",
+    "type": "relay",
+    "message": "Door Lock - Success",
+    "details": {}
+  },
+  {
+    "id": 340,
+    "timestamp": "2026-01-17T11:49:42.562512",
+    "time": "11:49:42",
+    "date": "2026-01-17",
+    "type": "relay",
+    "message": "Door Unlock - Success",
+    "details": {}
+  },
+  {
+    "id": 339,
+    "timestamp": "2026-01-17T11:49:42.056063",
+    "time": "11:49:42",
+    "date": "2026-01-17",
+    "type": "access_granted",
+    "message": "Access granted: harry",
+    "details": {
+      "confidence": "43.01%"
+    }
+  },
+  {
+    "id": 338,
+    "timestamp": "2026-01-17T11:49:40.329754",
+    "time": "11:49:40",
+    "date": "2026-01-17",
+    "type": "relay",
+    "message": "Door Unlock - Success",
+    "details": {}
+  },
+  {
+    "id": 337,
+    "timestamp": "2026-01-17T11:49:40.131455",
+    "time": "11:49:40",
+    "date": "2026-01-17",
+    "type": "access_granted",
+    "message": "Access granted: harry",
+    "details": {
+      "confidence": "37.10%"
+    }
+  },
+  {
+    "id": 336,
+    "timestamp": "2026-01-17T11:49:38.474661",
+    "time": "11:49:38",
+    "date": "2026-01-17",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "28.13%"
+    }
+  },
+  {
+    "id": 335,
+    "timestamp": "2026-01-17T11:49:32.143360",
+    "time": "11:49:32",
+    "date": "2026-01-17",
+    "type": "relay",
+    "message": "Door Lock - Success",
+    "details": {}
+  },
+  {
+    "id": 334,
+    "timestamp": "2026-01-17T11:49:30.091019",
+    "time": "11:49:30",
+    "date": "2026-01-17",
+    "type": "relay",
+    "message": "Door Lock - Success",
+    "details": {}
+  },
+  {
+    "id": 333,
+    "timestamp": "2026-01-17T11:49:26.829851",
+    "time": "11:49:26",
+    "date": "2026-01-17",
+    "type": "relay",
+    "message": "Door Unlock - Success",
+    "details": {}
+  },
+  {
+    "id": 332,
+    "timestamp": "2026-01-17T11:49:26.564833",
+    "time": "11:49:26",
+    "date": "2026-01-17",
+    "type": "access_granted",
+    "message": "Access granted: harry",
+    "details": {
+      "confidence": "44.44%"
+    }
+  },
+  {
+    "id": 331,
+    "timestamp": "2026-01-17T11:49:24.817141",
+    "time": "11:49:24",
+    "date": "2026-01-17",
+    "type": "relay",
+    "message": "Door Unlock - Success",
+    "details": {}
+  },
+  {
+    "id": 330,
+    "timestamp": "2026-01-17T11:49:24.500752",
+    "time": "11:49:24",
+    "date": "2026-01-17",
+    "type": "access_granted",
+    "message": "Access granted: harry",
+    "details": {
+      "confidence": "45.30%"
+    }
+  },
+  {
+    "id": 329,
+    "timestamp": "2026-01-17T11:49:22.750925",
+    "time": "11:49:22",
+    "date": "2026-01-17",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "28.60%"
+    }
+  },
+  {
+    "id": 328,
+    "timestamp": "2026-01-17T11:49:17.801697",
+    "time": "11:49:17",
+    "date": "2026-01-17",
+    "type": "relay",
+    "message": "Door Lock - Success",
+    "details": {}
+  },
+  {
+    "id": 327,
+    "timestamp": "2026-01-17T11:49:15.948623",
+    "time": "11:49:15",
+    "date": "2026-01-17",
+    "type": "relay",
+    "message": "Door Lock - Success",
+    "details": {}
+  },
+  {
+    "id": 326,
+    "timestamp": "2026-01-17T11:49:13.914006",
+    "time": "11:49:13",
+    "date": "2026-01-17",
+    "type": "relay",
+    "message": "Door Lock - Success",
+    "details": {}
+  },
+  {
+    "id": 325,
+    "timestamp": "2026-01-17T11:49:12.664282",
+    "time": "11:49:12",
+    "date": "2026-01-17",
+    "type": "relay",
+    "message": "Door Unlock - Success",
+    "details": {}
+  },
+  {
+    "id": 324,
+    "timestamp": "2026-01-17T11:49:12.502797",
+    "time": "11:49:12",
+    "date": "2026-01-17",
+    "type": "access_granted",
+    "message": "Access granted: harry",
+    "details": {
+      "confidence": "43.58%"
+    }
+  },
+  {
+    "id": 323,
+    "timestamp": "2026-01-17T11:49:10.627789",
+    "time": "11:49:10",
+    "date": "2026-01-17",
+    "type": "relay",
+    "message": "Door Unlock - Success",
+    "details": {}
+  },
+  {
+    "id": 322,
+    "timestamp": "2026-01-17T11:49:10.554316",
+    "time": "11:49:10",
+    "date": "2026-01-17",
+    "type": "access_granted",
+    "message": "Access granted: harry",
+    "details": {
+      "confidence": "53.73%"
+    }
+  },
+  {
+    "id": 321,
+    "timestamp": "2026-01-17T11:49:08.795797",
+    "time": "11:49:08",
+    "date": "2026-01-17",
+    "type": "relay",
+    "message": "Door Unlock - Success",
+    "details": {}
+  },
+  {
+    "id": 320,
+    "timestamp": "2026-01-17T11:49:08.594664",
+    "time": "11:49:08",
+    "date": "2026-01-17",
+    "type": "access_granted",
+    "message": "Access granted: harry",
+    "details": {
+      "confidence": "40.40%"
+    }
+  },
+  {
+    "id": 319,
+    "timestamp": "2026-01-17T11:48:37.165068",
+    "time": "11:48:37",
+    "date": "2026-01-17",
+    "type": "error",
+    "message": "Door Unlock failed: Connection timeout",
+    "details": {}
+  },
+  {
+    "id": 318,
+    "timestamp": "2026-01-17T11:47:51.480736",
+    "time": "11:47:51",
+    "date": "2026-01-17",
+    "type": "system",
+    "message": "Perimeter monitoring started",
+    "details": {}
+  },
+  {
+    "id": 317,
+    "timestamp": "2026-01-17T11:47:51.465721",
+    "time": "11:47:51",
+    "date": "2026-01-17",
+    "type": "system",
+    "message": "Entrance monitoring started",
+    "details": {}
+  },
+  {
+    "id": 316,
+    "timestamp": "2026-01-17T11:47:51.457478",
+    "time": "11:47:51",
+    "date": "2026-01-17",
+    "type": "system",
+    "message": "Security system started",
+    "details": {}
+  },
+  {
+    "id": 315,
+    "timestamp": "2026-01-17T11:47:51.448680",
+    "time": "11:47:51",
+    "date": "2026-01-17",
+    "type": "system",
+    "message": "Face recognition initialized",
+    "details": {
+      "faces_loaded": 3
+    }
+  },
+  {
+    "id": 314,
+    "timestamp": "2026-01-17T10:56:03.737547",
+    "time": "10:56:03",
+    "date": "2026-01-17",
+    "type": "error",
+    "message": "Door Unlock failed: Connection refused - check relay IP",
+    "details": {}
+  },
+  {
+    "id": 313,
+    "timestamp": "2026-01-17T10:55:27.633120",
+    "time": "10:55:27",
+    "date": "2026-01-17",
+    "type": "system",
+    "message": "Perimeter monitoring started",
+    "details": {}
+  },
+  {
+    "id": 312,
+    "timestamp": "2026-01-17T10:55:27.614089",
+    "time": "10:55:27",
+    "date": "2026-01-17",
+    "type": "system",
+    "message": "Entrance monitoring started",
+    "details": {}
+  },
+  {
+    "id": 311,
+    "timestamp": "2026-01-17T10:55:27.550247",
+    "time": "10:55:27",
+    "date": "2026-01-17",
+    "type": "system",
+    "message": "Security system started",
+    "details": {}
+  },
+  {
+    "id": 310,
+    "timestamp": "2026-01-17T10:55:27.506543",
+    "time": "10:55:27",
+    "date": "2026-01-17",
+    "type": "system",
+    "message": "Face recognition initialized",
+    "details": {
+      "faces_loaded": 3
+    }
+  },
+  {
+    "id": 309,
+    "timestamp": "2026-01-16T16:38:03.161935",
+    "time": "16:38:03",
+    "date": "2026-01-16",
+    "type": "error",
+    "message": "Door Lock failed: Connection refused - check relay IP",
+    "details": {}
+  },
+  {
+    "id": 308,
+    "timestamp": "2026-01-16T16:37:35.856667",
+    "time": "16:37:35",
+    "date": "2026-01-16",
+    "type": "face_enrolled",
+    "message": "New face enrolled: willy",
+    "details": {}
+  },
+  {
+    "id": 307,
+    "timestamp": "2026-01-16T16:37:33.609749",
+    "time": "16:37:33",
+    "date": "2026-01-16",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "13.15%"
+    }
+  },
+  {
+    "id": 306,
+    "timestamp": "2026-01-16T16:37:31.877245",
+    "time": "16:37:31",
+    "date": "2026-01-16",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "0.00%"
+    }
+  },
+  {
+    "id": 305,
+    "timestamp": "2026-01-16T16:37:14.144355",
+    "time": "16:37:14",
+    "date": "2026-01-16",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "8.48%"
+    }
+  },
+  {
+    "id": 304,
+    "timestamp": "2026-01-16T16:37:04.661358",
+    "time": "16:37:04",
+    "date": "2026-01-16",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "21.11%"
+    }
+  },
+  {
+    "id": 303,
+    "timestamp": "2026-01-16T16:37:01.390125",
+    "time": "16:37:01",
+    "date": "2026-01-16",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "16.93%"
+    }
+  },
+  {
+    "id": 302,
+    "timestamp": "2026-01-16T16:36:50.174995",
+    "time": "16:36:50",
+    "date": "2026-01-16",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "17.00%"
+    }
+  },
+  {
+    "id": 301,
+    "timestamp": "2026-01-16T16:36:31.468108",
+    "time": "16:36:31",
+    "date": "2026-01-16",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "21.55%"
+    }
+  },
+  {
+    "id": 300,
+    "timestamp": "2026-01-16T13:43:18.174386",
+    "time": "13:43:18",
+    "date": "2026-01-16",
+    "type": "system",
+    "message": "Faces panel unlocked with PIN",
+    "details": {}
+  },
+  {
+    "id": 299,
+    "timestamp": "2026-01-16T13:40:23.385196",
+    "time": "13:40:23",
+    "date": "2026-01-16",
+    "type": "system",
+    "message": "Faces panel unlocked with PIN",
+    "details": {}
+  },
+  {
+    "id": 298,
+    "timestamp": "2026-01-16T13:37:57.644440",
+    "time": "13:37:57",
+    "date": "2026-01-16",
+    "type": "system",
+    "message": "Alert cleared",
+    "details": {}
+  },
+  {
+    "id": 297,
+    "timestamp": "2026-01-16T13:24:29.131540",
+    "time": "13:24:29",
+    "date": "2026-01-16",
+    "type": "error",
+    "message": "Door Unlock failed: Connection refused - check relay IP",
+    "details": {}
+  },
+  {
+    "id": 296,
+    "timestamp": "2026-01-16T13:20:04.861195",
+    "time": "13:20:04",
+    "date": "2026-01-16",
+    "type": "system",
+    "message": "Faces panel unlocked with PIN",
+    "details": {}
+  },
+  {
+    "id": 295,
+    "timestamp": "2026-01-16T13:17:14.930467",
+    "time": "13:17:14",
+    "date": "2026-01-16",
+    "type": "error",
+    "message": "Door Unlock failed: Connection refused - check relay IP",
+    "details": {}
+  },
+  {
+    "id": 294,
+    "timestamp": "2026-01-16T13:17:12.840920",
+    "time": "13:17:12",
+    "date": "2026-01-16",
+    "type": "access_granted",
+    "message": "Access granted: collins",
+    "details": {
+      "confidence": "54.91%"
+    }
+  },
+  {
+    "id": 293,
+    "timestamp": "2026-01-16T13:17:11.170883",
+    "time": "13:17:11",
+    "date": "2026-01-16",
+    "type": "error",
+    "message": "Door Unlock failed: Connection refused - check relay IP",
+    "details": {}
+  },
+  {
+    "id": 292,
+    "timestamp": "2026-01-16T13:17:09.107172",
+    "time": "13:17:09",
+    "date": "2026-01-16",
+    "type": "access_granted",
+    "message": "Access granted: collins",
+    "details": {
+      "confidence": "56.91%"
+    }
+  },
+  {
+    "id": 291,
+    "timestamp": "2026-01-16T13:17:07.397833",
+    "time": "13:17:07",
+    "date": "2026-01-16",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "29.68%"
+    }
+  },
+  {
+    "id": 290,
+    "timestamp": "2026-01-16T13:17:05.684691",
+    "time": "13:17:05",
+    "date": "2026-01-16",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "23.24%"
+    }
+  },
+  {
+    "id": 289,
+    "timestamp": "2026-01-16T13:17:04.005865",
+    "time": "13:17:04",
+    "date": "2026-01-16",
+    "type": "error",
+    "message": "Door Unlock failed: Connection refused - check relay IP",
+    "details": {}
+  },
+  {
+    "id": 288,
+    "timestamp": "2026-01-16T13:17:01.930054",
+    "time": "13:17:01",
+    "date": "2026-01-16",
+    "type": "access_granted",
+    "message": "Access granted: collins",
+    "details": {
+      "confidence": "51.67%"
+    }
+  },
+  {
+    "id": 287,
+    "timestamp": "2026-01-16T13:17:00.236482",
+    "time": "13:17:00",
+    "date": "2026-01-16",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "33.78%"
+    }
+  },
+  {
+    "id": 286,
+    "timestamp": "2026-01-16T13:16:56.955714",
+    "time": "13:16:56",
+    "date": "2026-01-16",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "19.68%"
+    }
+  },
+  {
+    "id": 285,
+    "timestamp": "2026-01-16T13:16:55.255463",
+    "time": "13:16:55",
+    "date": "2026-01-16",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "27.87%"
+    }
+  },
+  {
+    "id": 284,
+    "timestamp": "2026-01-16T13:16:53.594589",
+    "time": "13:16:53",
+    "date": "2026-01-16",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "22.28%"
+    }
+  },
+  {
+    "id": 283,
+    "timestamp": "2026-01-16T13:16:51.892418",
+    "time": "13:16:51",
+    "date": "2026-01-16",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "28.74%"
+    }
+  },
+  {
+    "id": 282,
+    "timestamp": "2026-01-16T13:16:50.231061",
+    "time": "13:16:50",
+    "date": "2026-01-16",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "11.66%"
+    }
+  },
+  {
+    "id": 281,
+    "timestamp": "2026-01-16T13:16:48.531096",
+    "time": "13:16:48",
+    "date": "2026-01-16",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "34.42%"
+    }
+  },
+  {
+    "id": 280,
+    "timestamp": "2026-01-16T13:16:46.830705",
+    "time": "13:16:46",
+    "date": "2026-01-16",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "23.31%"
+    }
+  },
+  {
+    "id": 279,
+    "timestamp": "2026-01-16T13:07:14.679007",
+    "time": "13:07:14",
+    "date": "2026-01-16",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 278,
+    "timestamp": "2026-01-16T12:53:43.246204",
+    "time": "12:53:43",
+    "date": "2026-01-16",
+    "type": "system",
+    "message": "Alert cleared",
+    "details": {}
+  },
+  {
+    "id": 277,
+    "timestamp": "2026-01-16T12:52:07.477142",
+    "time": "12:52:07",
+    "date": "2026-01-16",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 276,
+    "timestamp": "2026-01-16T12:36:13.400930",
+    "time": "12:36:13",
+    "date": "2026-01-16",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 275,
+    "timestamp": "2026-01-16T12:36:01.507959",
+    "time": "12:36:01",
+    "date": "2026-01-16",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 274,
+    "timestamp": "2026-01-16T12:35:51.423498",
+    "time": "12:35:51",
+    "date": "2026-01-16",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 273,
+    "timestamp": "2026-01-16T12:35:41.383611",
+    "time": "12:35:41",
+    "date": "2026-01-16",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 272,
+    "timestamp": "2026-01-16T12:35:30.644704",
+    "time": "12:35:30",
+    "date": "2026-01-16",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 271,
+    "timestamp": "2026-01-16T12:35:18.902902",
+    "time": "12:35:18",
+    "date": "2026-01-16",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 270,
+    "timestamp": "2026-01-16T12:35:03.299491",
+    "time": "12:35:03",
+    "date": "2026-01-16",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 269,
+    "timestamp": "2026-01-16T12:34:52.641087",
+    "time": "12:34:52",
+    "date": "2026-01-16",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 268,
+    "timestamp": "2026-01-16T12:34:42.563069",
+    "time": "12:34:42",
+    "date": "2026-01-16",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 267,
+    "timestamp": "2026-01-16T12:34:32.018552",
+    "time": "12:34:32",
+    "date": "2026-01-16",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 266,
+    "timestamp": "2026-01-16T12:34:28.327786",
+    "time": "12:34:28",
+    "date": "2026-01-16",
+    "type": "error",
+    "message": "Door Unlock failed: Connection refused - check relay IP",
+    "details": {}
+  },
+  {
+    "id": 265,
+    "timestamp": "2026-01-16T12:34:26.237313",
+    "time": "12:34:26",
+    "date": "2026-01-16",
+    "type": "access_granted",
+    "message": "Access granted: collins",
+    "details": {
+      "confidence": "46.04%"
+    }
+  },
+  {
+    "id": 264,
+    "timestamp": "2026-01-16T12:34:24.564131",
+    "time": "12:34:24",
+    "date": "2026-01-16",
+    "type": "error",
+    "message": "Door Unlock failed: Connection refused - check relay IP",
+    "details": {}
+  },
+  {
+    "id": 263,
+    "timestamp": "2026-01-16T12:34:22.517416",
+    "time": "12:34:22",
+    "date": "2026-01-16",
+    "type": "access_granted",
+    "message": "Access granted: collins",
+    "details": {
+      "confidence": "58.90%"
+    }
+  },
+  {
+    "id": 262,
+    "timestamp": "2026-01-16T12:34:21.444433",
+    "time": "12:34:21",
+    "date": "2026-01-16",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 261,
+    "timestamp": "2026-01-16T12:34:20.746528",
+    "time": "12:34:20",
+    "date": "2026-01-16",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "4.68%"
+    }
+  },
+  {
+    "id": 260,
+    "timestamp": "2026-01-16T12:34:11.131394",
+    "time": "12:34:11",
+    "date": "2026-01-16",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 259,
+    "timestamp": "2026-01-16T12:34:03.356697",
+    "time": "12:34:03",
+    "date": "2026-01-16",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "5.30%"
+    }
+  },
+  {
+    "id": 258,
+    "timestamp": "2026-01-16T12:33:58.825836",
+    "time": "12:33:58",
+    "date": "2026-01-16",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 257,
+    "timestamp": "2026-01-16T12:33:48.318077",
+    "time": "12:33:48",
+    "date": "2026-01-16",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 256,
+    "timestamp": "2026-01-16T12:33:16.558919",
+    "time": "12:33:16",
+    "date": "2026-01-16",
+    "type": "system",
+    "message": "Faces panel unlocked with PIN",
+    "details": {}
+  },
+  {
+    "id": 255,
+    "timestamp": "2026-01-16T12:31:22.599001",
+    "time": "12:31:22",
+    "date": "2026-01-16",
+    "type": "system",
+    "message": "Perimeter monitoring started",
+    "details": {}
+  },
+  {
+    "id": 254,
+    "timestamp": "2026-01-16T12:31:22.590909",
+    "time": "12:31:22",
+    "date": "2026-01-16",
+    "type": "system",
+    "message": "Entrance monitoring started",
+    "details": {}
+  },
+  {
+    "id": 253,
+    "timestamp": "2026-01-16T12:31:22.583559",
+    "time": "12:31:22",
+    "date": "2026-01-16",
+    "type": "system",
+    "message": "Security system started",
+    "details": {}
+  },
+  {
+    "id": 252,
+    "timestamp": "2026-01-16T12:31:22.573664",
+    "time": "12:31:22",
+    "date": "2026-01-16",
+    "type": "system",
+    "message": "Face recognition initialized",
+    "details": {
+      "faces_loaded": 3
+    }
+  },
+  {
+    "id": 251,
+    "timestamp": "2026-01-16T11:25:22.035936",
+    "time": "11:25:22",
+    "date": "2026-01-16",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 250,
+    "timestamp": "2026-01-16T11:25:17.891107",
+    "time": "11:25:17",
+    "date": "2026-01-16",
+    "type": "error",
+    "message": "Door Unlock failed: Connection refused - check relay IP",
+    "details": {}
+  },
+  {
+    "id": 249,
+    "timestamp": "2026-01-16T11:25:15.837106",
+    "time": "11:25:15",
+    "date": "2026-01-16",
+    "type": "access_granted",
+    "message": "Access granted: collins",
+    "details": {
+      "confidence": "49.21%"
+    }
+  },
+  {
+    "id": 248,
+    "timestamp": "2026-01-16T11:25:14.112429",
+    "time": "11:25:14",
+    "date": "2026-01-16",
+    "type": "error",
+    "message": "Door Unlock failed: Connection refused - check relay IP",
+    "details": {}
+  },
+  {
+    "id": 247,
+    "timestamp": "2026-01-16T11:25:12.055768",
+    "time": "11:25:12",
+    "date": "2026-01-16",
+    "type": "access_granted",
+    "message": "Access granted: collins",
+    "details": {
+      "confidence": "51.89%"
+    }
+  },
+  {
+    "id": 246,
+    "timestamp": "2026-01-16T11:25:10.279130",
+    "time": "11:25:10",
+    "date": "2026-01-16",
+    "type": "error",
+    "message": "Door Unlock failed: Connection refused - check relay IP",
+    "details": {}
+  },
+  {
+    "id": 245,
+    "timestamp": "2026-01-16T11:25:08.402659",
+    "time": "11:25:08",
+    "date": "2026-01-16",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 244,
+    "timestamp": "2026-01-16T11:25:08.231546",
+    "time": "11:25:08",
+    "date": "2026-01-16",
+    "type": "access_granted",
+    "message": "Access granted: collins",
+    "details": {
+      "confidence": "47.45%"
+    }
+  },
+  {
+    "id": 243,
+    "timestamp": "2026-01-16T11:24:56.475634",
+    "time": "11:24:56",
+    "date": "2026-01-16",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 242,
+    "timestamp": "2026-01-16T11:24:45.660741",
+    "time": "11:24:45",
+    "date": "2026-01-16",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 241,
+    "timestamp": "2026-01-16T11:24:35.001107",
+    "time": "11:24:35",
+    "date": "2026-01-16",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 240,
+    "timestamp": "2026-01-16T11:21:01.459055",
+    "time": "11:21:01",
+    "date": "2026-01-16",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 239,
+    "timestamp": "2026-01-16T11:20:29.482624",
+    "time": "11:20:29",
+    "date": "2026-01-16",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 238,
+    "timestamp": "2026-01-16T11:19:58.576372",
+    "time": "11:19:58",
+    "date": "2026-01-16",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 237,
+    "timestamp": "2026-01-16T11:19:49.823188",
+    "time": "11:19:49",
+    "date": "2026-01-16",
+    "type": "error",
+    "message": "Door Unlock failed: Connection refused - check relay IP",
+    "details": {}
+  },
+  {
+    "id": 236,
+    "timestamp": "2026-01-16T11:19:47.760439",
+    "time": "11:19:47",
+    "date": "2026-01-16",
+    "type": "access_granted",
+    "message": "Access granted: harry",
+    "details": {
+      "confidence": "38.52%"
+    }
+  },
+  {
+    "id": 235,
+    "timestamp": "2026-01-16T11:19:46.084232",
+    "time": "11:19:46",
+    "date": "2026-01-16",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "24.10%"
+    }
+  },
+  {
+    "id": 234,
+    "timestamp": "2026-01-16T11:19:44.357087",
+    "time": "11:19:44",
+    "date": "2026-01-16",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "19.66%"
+    }
+  },
+  {
+    "id": 233,
+    "timestamp": "2026-01-16T11:19:42.631161",
+    "time": "11:19:42",
+    "date": "2026-01-16",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "14.13%"
+    }
+  },
+  {
+    "id": 232,
+    "timestamp": "2026-01-16T11:19:40.522912",
+    "time": "11:19:40",
+    "date": "2026-01-16",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "31.88%"
+    }
+  },
+  {
+    "id": 231,
+    "timestamp": "2026-01-16T11:19:37.044309",
+    "time": "11:19:37",
+    "date": "2026-01-16",
+    "type": "error",
+    "message": "Door Unlock failed: Connection refused - check relay IP",
+    "details": {}
+  },
+  {
+    "id": 230,
+    "timestamp": "2026-01-16T11:19:34.991966",
+    "time": "11:19:34",
+    "date": "2026-01-16",
+    "type": "access_granted",
+    "message": "Access granted: collins",
+    "details": {
+      "confidence": "55.17%"
+    }
+  },
+  {
+    "id": 229,
+    "timestamp": "2026-01-16T11:19:33.940226",
+    "time": "11:19:33",
+    "date": "2026-01-16",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 228,
+    "timestamp": "2026-01-16T11:19:33.278704",
+    "time": "11:19:33",
+    "date": "2026-01-16",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "5.76%"
+    }
+  },
+  {
+    "id": 227,
+    "timestamp": "2026-01-16T11:19:31.540265",
+    "time": "11:19:31",
+    "date": "2026-01-16",
+    "type": "error",
+    "message": "Door Unlock failed: Connection refused - check relay IP",
+    "details": {}
+  },
+  {
+    "id": 226,
+    "timestamp": "2026-01-16T11:19:29.493445",
+    "time": "11:19:29",
+    "date": "2026-01-16",
+    "type": "access_granted",
+    "message": "Access granted: willy",
+    "details": {
+      "confidence": "69.25%"
+    }
+  },
+  {
+    "id": 225,
+    "timestamp": "2026-01-16T11:19:27.431620",
+    "time": "11:19:27",
+    "date": "2026-01-16",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "35.62%"
+    }
+  },
+  {
+    "id": 224,
+    "timestamp": "2026-01-16T11:19:25.692336",
+    "time": "11:19:25",
+    "date": "2026-01-16",
+    "type": "error",
+    "message": "Door Unlock failed: Connection refused - check relay IP",
+    "details": {}
+  },
+  {
+    "id": 223,
+    "timestamp": "2026-01-16T11:19:23.636924",
+    "time": "11:19:23",
+    "date": "2026-01-16",
+    "type": "access_granted",
+    "message": "Access granted: willy",
+    "details": {
+      "confidence": "55.79%"
+    }
+  },
+  {
+    "id": 222,
+    "timestamp": "2026-01-16T11:19:22.006196",
+    "time": "11:19:22",
+    "date": "2026-01-16",
+    "type": "face_enrolled",
+    "message": "New face enrolled: willy",
+    "details": {}
+  },
+  {
+    "id": 221,
+    "timestamp": "2026-01-16T11:19:21.919578",
+    "time": "11:19:21",
+    "date": "2026-01-16",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "13.45%"
+    }
+  },
+  {
+    "id": 220,
+    "timestamp": "2026-01-16T11:19:20.202252",
+    "time": "11:19:20",
+    "date": "2026-01-16",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "14.16%"
+    }
+  },
+  {
+    "id": 219,
+    "timestamp": "2026-01-16T11:19:18.617744",
+    "time": "11:19:18",
+    "date": "2026-01-16",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 218,
+    "timestamp": "2026-01-16T11:19:18.511439",
+    "time": "11:19:18",
+    "date": "2026-01-16",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "14.19%"
+    }
+  },
+  {
+    "id": 217,
+    "timestamp": "2026-01-16T11:19:16.778296",
+    "time": "11:19:16",
+    "date": "2026-01-16",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "16.86%"
+    }
+  },
+  {
+    "id": 216,
+    "timestamp": "2026-01-16T11:19:15.053176",
+    "time": "11:19:15",
+    "date": "2026-01-16",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "6.50%"
+    }
+  },
+  {
+    "id": 215,
+    "timestamp": "2026-01-16T11:19:13.286762",
+    "time": "11:19:13",
+    "date": "2026-01-16",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "10.45%"
+    }
+  },
+  {
+    "id": 214,
+    "timestamp": "2026-01-16T11:19:11.575951",
+    "time": "11:19:11",
+    "date": "2026-01-16",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "8.95%"
+    }
+  },
+  {
+    "id": 213,
+    "timestamp": "2026-01-16T11:19:09.895870",
+    "time": "11:19:09",
+    "date": "2026-01-16",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "7.78%"
+    }
+  },
+  {
+    "id": 212,
+    "timestamp": "2026-01-16T11:19:08.139132",
+    "time": "11:19:08",
+    "date": "2026-01-16",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "9.09%"
+    }
+  },
+  {
+    "id": 211,
+    "timestamp": "2026-01-16T11:19:06.442274",
+    "time": "11:19:06",
+    "date": "2026-01-16",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "11.83%"
+    }
+  },
+  {
+    "id": 210,
+    "timestamp": "2026-01-16T11:19:04.709526",
+    "time": "11:19:04",
+    "date": "2026-01-16",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "7.99%"
+    }
+  },
+  {
+    "id": 209,
+    "timestamp": "2026-01-16T11:19:02.930347",
+    "time": "11:19:02",
+    "date": "2026-01-16",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "11.38%"
+    }
+  },
+  {
+    "id": 208,
+    "timestamp": "2026-01-16T11:19:01.163867",
+    "time": "11:19:01",
+    "date": "2026-01-16",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "12.06%"
+    }
+  },
+  {
+    "id": 207,
+    "timestamp": "2026-01-16T11:18:59.454912",
+    "time": "11:18:59",
+    "date": "2026-01-16",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "7.15%"
+    }
+  },
+  {
+    "id": 206,
+    "timestamp": "2026-01-16T11:18:57.691463",
+    "time": "11:18:57",
+    "date": "2026-01-16",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "8.72%"
+    }
+  },
+  {
+    "id": 205,
+    "timestamp": "2026-01-16T11:18:56.016265",
+    "time": "11:18:56",
+    "date": "2026-01-16",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "19.07%"
+    }
+  },
+  {
+    "id": 204,
+    "timestamp": "2026-01-16T11:18:54.338011",
+    "time": "11:18:54",
+    "date": "2026-01-16",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "20.45%"
+    }
+  },
+  {
+    "id": 203,
+    "timestamp": "2026-01-16T11:18:52.672681",
+    "time": "11:18:52",
+    "date": "2026-01-16",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "7.76%"
+    }
+  },
+  {
+    "id": 202,
+    "timestamp": "2026-01-16T11:18:50.969945",
+    "time": "11:18:50",
+    "date": "2026-01-16",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "12.32%"
+    }
+  },
+  {
+    "id": 201,
+    "timestamp": "2026-01-16T11:18:49.236006",
+    "time": "11:18:49",
+    "date": "2026-01-16",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "6.47%"
+    }
+  },
+  {
+    "id": 200,
+    "timestamp": "2026-01-16T11:18:47.450493",
+    "time": "11:18:47",
+    "date": "2026-01-16",
+    "type": "face_enrolled",
+    "message": "New face enrolled: willy",
+    "details": {}
+  },
+  {
+    "id": 199,
+    "timestamp": "2026-01-16T11:18:47.435023",
+    "time": "11:18:47",
+    "date": "2026-01-16",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "0.00%"
+    }
+  },
+  {
+    "id": 198,
+    "timestamp": "2026-01-16T11:18:46.898157",
+    "time": "11:18:46",
+    "date": "2026-01-16",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 197,
+    "timestamp": "2026-01-16T11:18:45.699943",
+    "time": "11:18:45",
+    "date": "2026-01-16",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "0.21%"
+    }
+  },
+  {
+    "id": 196,
+    "timestamp": "2026-01-16T11:18:43.996706",
+    "time": "11:18:43",
+    "date": "2026-01-16",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "0.00%"
+    }
+  },
+  {
+    "id": 195,
+    "timestamp": "2026-01-16T11:18:42.313704",
+    "time": "11:18:42",
+    "date": "2026-01-16",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "0.00%"
+    }
+  },
+  {
+    "id": 194,
+    "timestamp": "2026-01-16T11:18:40.547540",
+    "time": "11:18:40",
+    "date": "2026-01-16",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "0.00%"
+    }
+  },
+  {
+    "id": 193,
+    "timestamp": "2026-01-16T11:18:38.800348",
+    "time": "11:18:38",
+    "date": "2026-01-16",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "0.01%"
+    }
+  },
+  {
+    "id": 192,
+    "timestamp": "2026-01-16T11:18:37.089169",
+    "time": "11:18:37",
+    "date": "2026-01-16",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "9.19%"
+    }
+  },
+  {
+    "id": 191,
+    "timestamp": "2026-01-16T11:18:35.376877",
+    "time": "11:18:35",
+    "date": "2026-01-16",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "2.05%"
+    }
+  },
+  {
+    "id": 190,
+    "timestamp": "2026-01-16T11:18:33.719460",
+    "time": "11:18:33",
+    "date": "2026-01-16",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "3.46%"
+    }
+  },
+  {
+    "id": 189,
+    "timestamp": "2026-01-16T11:18:31.995415",
+    "time": "11:18:31",
+    "date": "2026-01-16",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "7.38%"
+    }
+  },
+  {
+    "id": 188,
+    "timestamp": "2026-01-16T11:18:25.859354",
+    "time": "11:18:25",
+    "date": "2026-01-16",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 187,
+    "timestamp": "2026-01-16T11:18:12.647656",
+    "time": "11:18:12",
+    "date": "2026-01-16",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 186,
+    "timestamp": "2026-01-16T11:17:12.785020",
+    "time": "11:17:12",
+    "date": "2026-01-16",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 185,
+    "timestamp": "2026-01-16T11:17:04.764677",
+    "time": "11:17:04",
+    "date": "2026-01-16",
+    "type": "error",
+    "message": "Door Unlock failed: Connection refused - check relay IP",
+    "details": {}
+  },
+  {
+    "id": 184,
+    "timestamp": "2026-01-16T11:17:02.718867",
+    "time": "11:17:02",
+    "date": "2026-01-16",
+    "type": "access_granted",
+    "message": "Access granted: collins",
+    "details": {
+      "confidence": "55.98%"
+    }
+  },
+  {
+    "id": 183,
+    "timestamp": "2026-01-16T11:17:00.967733",
+    "time": "11:17:00",
+    "date": "2026-01-16",
+    "type": "error",
+    "message": "Door Unlock failed: Connection refused - check relay IP",
+    "details": {}
+  },
+  {
+    "id": 182,
+    "timestamp": "2026-01-16T11:16:58.921581",
+    "time": "11:16:58",
+    "date": "2026-01-16",
+    "type": "access_granted",
+    "message": "Access granted: collins",
+    "details": {
+      "confidence": "52.37%"
+    }
+  },
+  {
+    "id": 181,
+    "timestamp": "2026-01-16T11:16:57.288128",
+    "time": "11:16:57",
+    "date": "2026-01-16",
+    "type": "error",
+    "message": "Door Unlock failed: Connection refused - check relay IP",
+    "details": {}
+  },
+  {
+    "id": 180,
+    "timestamp": "2026-01-16T11:16:55.226900",
+    "time": "11:16:55",
+    "date": "2026-01-16",
+    "type": "access_granted",
+    "message": "Access granted: collins",
+    "details": {
+      "confidence": "49.78%"
+    }
+  },
+  {
+    "id": 179,
+    "timestamp": "2026-01-16T11:16:51.946862",
+    "time": "11:16:51",
+    "date": "2026-01-16",
+    "type": "error",
+    "message": "Door Unlock failed: Connection refused - check relay IP",
+    "details": {}
+  },
+  {
+    "id": 178,
+    "timestamp": "2026-01-16T11:16:49.903597",
+    "time": "11:16:49",
+    "date": "2026-01-16",
+    "type": "access_granted",
+    "message": "Access granted: collins",
+    "details": {
+      "confidence": "55.07%"
+    }
+  },
+  {
+    "id": 177,
+    "timestamp": "2026-01-16T11:16:48.156757",
+    "time": "11:16:48",
+    "date": "2026-01-16",
+    "type": "error",
+    "message": "Door Unlock failed: Connection refused - check relay IP",
+    "details": {}
+  },
+  {
+    "id": 176,
+    "timestamp": "2026-01-16T11:16:46.106725",
+    "time": "11:16:46",
+    "date": "2026-01-16",
+    "type": "access_granted",
+    "message": "Access granted: collins",
+    "details": {
+      "confidence": "49.95%"
+    }
+  },
+  {
+    "id": 175,
+    "timestamp": "2026-01-16T11:16:38.428777",
+    "time": "11:16:38",
+    "date": "2026-01-16",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 174,
+    "timestamp": "2026-01-16T11:16:15.269266",
+    "time": "11:16:15",
+    "date": "2026-01-16",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 173,
+    "timestamp": "2026-01-16T11:16:14.131414",
+    "time": "11:16:14",
+    "date": "2026-01-16",
+    "type": "system",
+    "message": "Perimeter monitoring started",
+    "details": {}
+  },
+  {
+    "id": 172,
+    "timestamp": "2026-01-16T11:16:14.117503",
+    "time": "11:16:14",
+    "date": "2026-01-16",
+    "type": "system",
+    "message": "Entrance monitoring started",
+    "details": {}
+  },
+  {
+    "id": 171,
+    "timestamp": "2026-01-16T11:16:14.106259",
+    "time": "11:16:14",
+    "date": "2026-01-16",
+    "type": "system",
+    "message": "Security system started",
+    "details": {}
+  },
+  {
+    "id": 170,
+    "timestamp": "2026-01-16T11:16:14.098112",
+    "time": "11:16:14",
+    "date": "2026-01-16",
+    "type": "system",
+    "message": "Face recognition initialized",
+    "details": {
+      "faces_loaded": 2
+    }
+  },
+  {
+    "id": 169,
+    "timestamp": "2026-01-14T21:49:29.705663",
+    "time": "21:49:29",
+    "date": "2026-01-14",
+    "type": "relay",
+    "message": "Door Lock - Success",
+    "details": {}
+  },
+  {
+    "id": 168,
+    "timestamp": "2026-01-14T21:49:24.565405",
+    "time": "21:49:24",
+    "date": "2026-01-14",
+    "type": "relay",
+    "message": "Door Unlock - Success",
+    "details": {}
+  },
+  {
+    "id": 167,
+    "timestamp": "2026-01-14T21:44:09.119655",
+    "time": "21:44:09",
+    "date": "2026-01-14",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 166,
+    "timestamp": "2026-01-14T21:43:16.634954",
+    "time": "21:43:16",
+    "date": "2026-01-14",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 165,
+    "timestamp": "2026-01-14T21:42:41.979888",
+    "time": "21:42:41",
+    "date": "2026-01-14",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 164,
+    "timestamp": "2026-01-14T21:42:09.793680",
+    "time": "21:42:09",
+    "date": "2026-01-14",
+    "type": "relay",
+    "message": "Door Lock - Success",
+    "details": {}
+  },
+  {
+    "id": 163,
+    "timestamp": "2026-01-14T21:42:05.353529",
+    "time": "21:42:05",
+    "date": "2026-01-14",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 162,
+    "timestamp": "2026-01-14T21:42:04.633650",
+    "time": "21:42:04",
+    "date": "2026-01-14",
+    "type": "relay",
+    "message": "Door Unlock - Success",
+    "details": {}
+  },
+  {
+    "id": 161,
+    "timestamp": "2026-01-14T21:41:56.865579",
+    "time": "21:41:56",
+    "date": "2026-01-14",
+    "type": "relay",
+    "message": "Door Lock - Success",
+    "details": {}
+  },
+  {
+    "id": 160,
+    "timestamp": "2026-01-14T21:41:51.738818",
+    "time": "21:41:51",
+    "date": "2026-01-14",
+    "type": "relay",
+    "message": "Door Unlock - Success",
+    "details": {}
+  },
+  {
+    "id": 159,
+    "timestamp": "2026-01-14T21:41:38.813586",
+    "time": "21:41:38",
+    "date": "2026-01-14",
+    "type": "relay",
+    "message": "Door Lock - Success",
+    "details": {}
+  },
+  {
+    "id": 158,
+    "timestamp": "2026-01-14T21:41:36.298849",
+    "time": "21:41:36",
+    "date": "2026-01-14",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 157,
+    "timestamp": "2026-01-14T21:41:33.734161",
+    "time": "21:41:33",
+    "date": "2026-01-14",
+    "type": "relay",
+    "message": "Door Unlock - Success",
+    "details": {}
+  },
+  {
+    "id": 156,
+    "timestamp": "2026-01-14T21:41:31.259572",
+    "time": "21:41:31",
+    "date": "2026-01-14",
+    "type": "relay",
+    "message": "Door Lock - Success",
+    "details": {}
+  },
+  {
+    "id": 155,
+    "timestamp": "2026-01-14T21:41:26.118624",
+    "time": "21:41:26",
+    "date": "2026-01-14",
+    "type": "relay",
+    "message": "Door Unlock - Success",
+    "details": {}
+  },
+  {
+    "id": 154,
+    "timestamp": "2026-01-14T21:41:23.595545",
+    "time": "21:41:23",
+    "date": "2026-01-14",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 153,
+    "timestamp": "2026-01-14T21:41:22.242141",
+    "time": "21:41:22",
+    "date": "2026-01-14",
+    "type": "relay",
+    "message": "Door Lock - Success",
+    "details": {}
+  },
+  {
+    "id": 152,
+    "timestamp": "2026-01-14T21:41:17.131846",
+    "time": "21:41:17",
+    "date": "2026-01-14",
+    "type": "relay",
+    "message": "Door Unlock - Success",
+    "details": {}
+  },
+  {
+    "id": 151,
+    "timestamp": "2026-01-14T21:41:13.637672",
+    "time": "21:41:13",
+    "date": "2026-01-14",
+    "type": "relay",
+    "message": "Door Lock - Success",
+    "details": {}
+  },
+  {
+    "id": 150,
+    "timestamp": "2026-01-14T21:41:08.534834",
+    "time": "21:41:08",
+    "date": "2026-01-14",
+    "type": "relay",
+    "message": "Door Unlock - Success",
+    "details": {}
+  },
+  {
+    "id": 149,
+    "timestamp": "2026-01-14T21:41:03.294192",
+    "time": "21:41:03",
+    "date": "2026-01-14",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 148,
+    "timestamp": "2026-01-14T21:40:50.715142",
+    "time": "21:40:50",
+    "date": "2026-01-14",
+    "type": "relay",
+    "message": "Door Lock - Success",
+    "details": {}
+  },
+  {
+    "id": 147,
+    "timestamp": "2026-01-14T21:40:45.605207",
+    "time": "21:40:45",
+    "date": "2026-01-14",
+    "type": "relay",
+    "message": "Door Unlock - Success",
+    "details": {}
+  },
+  {
+    "id": 146,
+    "timestamp": "2026-01-14T21:40:40.658633",
+    "time": "21:40:40",
+    "date": "2026-01-14",
+    "type": "relay",
+    "message": "Door Lock - Success",
+    "details": {}
+  },
+  {
+    "id": 145,
+    "timestamp": "2026-01-14T21:40:37.814810",
+    "time": "21:40:37",
+    "date": "2026-01-14",
+    "type": "relay",
+    "message": "Door Lock - Success",
+    "details": {}
+  },
+  {
+    "id": 144,
+    "timestamp": "2026-01-14T21:40:35.592573",
+    "time": "21:40:35",
+    "date": "2026-01-14",
+    "type": "relay",
+    "message": "Door Unlock - Success",
+    "details": {}
+  },
+  {
+    "id": 143,
+    "timestamp": "2026-01-14T21:40:23.691089",
+    "time": "21:40:23",
+    "date": "2026-01-14",
+    "type": "relay",
+    "message": "Door Lock - Success",
+    "details": {}
+  },
+  {
+    "id": 142,
+    "timestamp": "2026-01-14T21:40:22.042137",
+    "time": "21:40:22",
+    "date": "2026-01-14",
+    "type": "relay",
+    "message": "Door Lock - Success",
+    "details": {}
+  },
+  {
+    "id": 141,
+    "timestamp": "2026-01-14T21:40:18.590332",
+    "time": "21:40:18",
+    "date": "2026-01-14",
+    "type": "relay",
+    "message": "Door Unlock - Success",
+    "details": {}
+  },
+  {
+    "id": 140,
+    "timestamp": "2026-01-14T21:40:09.956429",
+    "time": "21:40:09",
+    "date": "2026-01-14",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 139,
+    "timestamp": "2026-01-14T21:39:58.983335",
+    "time": "21:39:58",
+    "date": "2026-01-14",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 138,
+    "timestamp": "2026-01-14T21:39:46.477806",
+    "time": "21:39:46",
+    "date": "2026-01-14",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 137,
+    "timestamp": "2026-01-14T21:39:06.809195",
+    "time": "21:39:06",
+    "date": "2026-01-14",
+    "type": "system",
+    "message": "Perimeter monitoring started",
+    "details": {}
+  },
+  {
+    "id": 136,
+    "timestamp": "2026-01-14T21:39:06.795896",
+    "time": "21:39:06",
+    "date": "2026-01-14",
+    "type": "system",
+    "message": "Entrance monitoring started",
+    "details": {}
+  },
+  {
+    "id": 135,
+    "timestamp": "2026-01-14T21:39:06.779941",
+    "time": "21:39:06",
+    "date": "2026-01-14",
+    "type": "system",
+    "message": "Security system started",
+    "details": {}
+  },
+  {
+    "id": 134,
+    "timestamp": "2026-01-14T21:39:06.773924",
+    "time": "21:39:06",
+    "date": "2026-01-14",
+    "type": "system",
+    "message": "Face recognition initialized",
+    "details": {
+      "faces_loaded": 2
+    }
+  },
+  {
+    "id": 133,
+    "timestamp": "2026-01-14T21:37:06.309098",
+    "time": "21:37:06",
+    "date": "2026-01-14",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 132,
+    "timestamp": "2026-01-14T21:35:35.123141",
+    "time": "21:35:35",
+    "date": "2026-01-14",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 131,
+    "timestamp": "2026-01-14T21:35:24.007599",
+    "time": "21:35:24",
+    "date": "2026-01-14",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 130,
+    "timestamp": "2026-01-14T21:34:53.591965",
+    "time": "21:34:53",
+    "date": "2026-01-14",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 129,
+    "timestamp": "2026-01-14T21:34:07.584852",
+    "time": "21:34:07",
+    "date": "2026-01-14",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 128,
+    "timestamp": "2026-01-14T21:23:01.268977",
+    "time": "21:23:01",
+    "date": "2026-01-14",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 127,
+    "timestamp": "2026-01-14T21:22:31.155950",
+    "time": "21:22:31",
+    "date": "2026-01-14",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 126,
+    "timestamp": "2026-01-14T21:16:43.954701",
+    "time": "21:16:43",
+    "date": "2026-01-14",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 125,
+    "timestamp": "2026-01-14T21:16:32.755220",
+    "time": "21:16:32",
+    "date": "2026-01-14",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 124,
+    "timestamp": "2026-01-14T21:15:43.685268",
+    "time": "21:15:43",
+    "date": "2026-01-14",
+    "type": "system",
+    "message": "Perimeter monitoring started",
+    "details": {}
+  },
+  {
+    "id": 123,
+    "timestamp": "2026-01-14T21:15:43.677855",
+    "time": "21:15:43",
+    "date": "2026-01-14",
+    "type": "system",
+    "message": "Entrance monitoring started",
+    "details": {}
+  },
+  {
+    "id": 122,
+    "timestamp": "2026-01-14T21:15:43.670474",
+    "time": "21:15:43",
+    "date": "2026-01-14",
+    "type": "system",
+    "message": "Security system started",
+    "details": {}
+  },
+  {
+    "id": 121,
+    "timestamp": "2026-01-14T21:15:43.663965",
+    "time": "21:15:43",
+    "date": "2026-01-14",
+    "type": "system",
+    "message": "Face recognition initialized",
+    "details": {
+      "faces_loaded": 2
+    }
+  },
+  {
+    "id": 120,
+    "timestamp": "2026-01-14T21:12:22.548491",
+    "time": "21:12:22",
+    "date": "2026-01-14",
+    "type": "error",
+    "message": "Door Unlock failed: HTTP 404",
+    "details": {}
+  },
+  {
+    "id": 119,
+    "timestamp": "2026-01-14T20:50:25.974481",
+    "time": "20:50:25",
+    "date": "2026-01-14",
+    "type": "relay",
+    "message": "Door Lock - Success",
+    "details": {}
+  },
+  {
+    "id": 118,
+    "timestamp": "2026-01-14T20:50:25.535627",
+    "time": "20:50:25",
+    "date": "2026-01-14",
+    "type": "relay",
+    "message": "Door Lock - Success",
+    "details": {}
+  },
+  {
+    "id": 117,
+    "timestamp": "2026-01-14T20:50:20.830543",
+    "time": "20:50:20",
+    "date": "2026-01-14",
+    "type": "relay",
+    "message": "Door Unlock - Success",
+    "details": {}
+  },
+  {
+    "id": 116,
+    "timestamp": "2026-01-14T20:48:45.436272",
+    "time": "20:48:45",
+    "date": "2026-01-14",
+    "type": "error",
+    "message": "Door Unlock failed: HTTP 404",
+    "details": {}
+  },
+  {
+    "id": 115,
+    "timestamp": "2026-01-14T20:46:36.760910",
+    "time": "20:46:36",
+    "date": "2026-01-14",
+    "type": "error",
+    "message": "Door Unlock failed: Connection refused - check relay IP",
+    "details": {}
+  },
+  {
+    "id": 114,
+    "timestamp": "2026-01-14T20:46:34.682844",
+    "time": "20:46:34",
+    "date": "2026-01-14",
+    "type": "access_granted",
+    "message": "Access granted: harry",
+    "details": {
+      "confidence": "37.55%"
+    }
+  },
+  {
+    "id": 113,
+    "timestamp": "2026-01-14T20:46:31.156090",
+    "time": "20:46:31",
+    "date": "2026-01-14",
+    "type": "error",
+    "message": "Door Unlock failed: Connection refused - check relay IP",
+    "details": {}
+  },
+  {
+    "id": 112,
+    "timestamp": "2026-01-14T20:46:29.089853",
+    "time": "20:46:29",
+    "date": "2026-01-14",
+    "type": "access_granted",
+    "message": "Access granted: harry",
+    "details": {
+      "confidence": "39.06%"
+    }
+  },
+  {
+    "id": 111,
+    "timestamp": "2026-01-14T20:46:25.780401",
+    "time": "20:46:25",
+    "date": "2026-01-14",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "31.68%"
+    }
+  },
+  {
+    "id": 110,
+    "timestamp": "2026-01-14T20:46:19.276961",
+    "time": "20:46:19",
+    "date": "2026-01-14",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "22.97%"
+    }
+  },
+  {
+    "id": 109,
+    "timestamp": "2026-01-14T20:46:01.899520",
+    "time": "20:46:01",
+    "date": "2026-01-14",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 108,
+    "timestamp": "2026-01-14T20:45:37.311671",
+    "time": "20:45:37",
+    "date": "2026-01-14",
+    "type": "error",
+    "message": "Door Lock failed: Connection refused - check relay IP",
+    "details": {}
+  },
+  {
+    "id": 107,
+    "timestamp": "2026-01-14T20:45:30.429293",
+    "time": "20:45:30",
+    "date": "2026-01-14",
+    "type": "error",
+    "message": "Door Unlock failed: Connection refused - check relay IP",
+    "details": {}
+  },
+  {
+    "id": 106,
+    "timestamp": "2026-01-14T20:45:01.250825",
+    "time": "20:45:01",
+    "date": "2026-01-14",
+    "type": "system",
+    "message": "Perimeter monitoring started",
+    "details": {}
+  },
+  {
+    "id": 105,
+    "timestamp": "2026-01-14T20:45:01.243020",
+    "time": "20:45:01",
+    "date": "2026-01-14",
+    "type": "system",
+    "message": "Entrance monitoring started",
+    "details": {}
+  },
+  {
+    "id": 104,
+    "timestamp": "2026-01-14T20:45:01.231780",
+    "time": "20:45:01",
+    "date": "2026-01-14",
+    "type": "system",
+    "message": "Security system started",
+    "details": {}
+  },
+  {
+    "id": 103,
+    "timestamp": "2026-01-14T20:45:01.225837",
+    "time": "20:45:01",
+    "date": "2026-01-14",
+    "type": "system",
+    "message": "Face recognition initialized",
+    "details": {
+      "faces_loaded": 2
+    }
+  },
+  {
+    "id": 102,
+    "timestamp": "2026-01-14T20:42:47.943378",
+    "time": "20:42:47",
+    "date": "2026-01-14",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 101,
+    "timestamp": "2026-01-14T20:42:25.776923",
+    "time": "20:42:25",
+    "date": "2026-01-14",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 100,
+    "timestamp": "2026-01-14T20:37:27.818557",
+    "time": "20:37:27",
+    "date": "2026-01-14",
+    "type": "relay",
+    "message": "Door Lock - Success",
+    "details": {}
+  },
+  {
+    "id": 99,
+    "timestamp": "2026-01-14T20:37:22.695415",
+    "time": "20:37:22",
+    "date": "2026-01-14",
+    "type": "relay",
+    "message": "Door Unlock - Success",
+    "details": {}
+  },
+  {
+    "id": 98,
+    "timestamp": "2026-01-14T20:37:15.749553",
+    "time": "20:37:15",
+    "date": "2026-01-14",
+    "type": "relay",
+    "message": "Door Lock - Success",
+    "details": {}
+  },
+  {
+    "id": 97,
+    "timestamp": "2026-01-14T20:31:16.298104",
+    "time": "20:31:16",
+    "date": "2026-01-14",
+    "type": "error",
+    "message": "Door Unlock failed: HTTP 404",
+    "details": {}
+  },
+  {
+    "id": 96,
+    "timestamp": "2026-01-14T20:24:19.278478",
+    "time": "20:24:19",
+    "date": "2026-01-14",
+    "type": "error",
+    "message": "Door Unlock failed: Connection refused - check relay IP",
+    "details": {}
+  },
+  {
+    "id": 95,
+    "timestamp": "2026-01-14T20:24:14.295223",
+    "time": "20:24:14",
+    "date": "2026-01-14",
+    "type": "error",
+    "message": "Door Unlock failed: Connection refused - check relay IP",
+    "details": {}
+  },
+  {
+    "id": 94,
+    "timestamp": "2026-01-14T20:22:47.196044",
+    "time": "20:22:47",
+    "date": "2026-01-14",
+    "type": "error",
+    "message": "Door Lock failed: HTTP 404",
+    "details": {}
+  },
+  {
+    "id": 93,
+    "timestamp": "2026-01-14T20:22:45.121980",
+    "time": "20:22:45",
+    "date": "2026-01-14",
+    "type": "error",
+    "message": "Door Unlock failed: HTTP 404",
+    "details": {}
+  },
+  {
+    "id": 92,
+    "timestamp": "2026-01-14T20:22:09.966829",
+    "time": "20:22:09",
+    "date": "2026-01-14",
+    "type": "error",
+    "message": "Door Unlock failed: HTTP 404",
+    "details": {}
+  },
+  {
+    "id": 91,
+    "timestamp": "2026-01-14T20:21:15.818483",
+    "time": "20:21:15",
+    "date": "2026-01-14",
+    "type": "error",
+    "message": "Door Unlock failed: HTTP 404",
+    "details": {}
+  },
+  {
+    "id": 90,
+    "timestamp": "2026-01-14T20:20:37.843939",
+    "time": "20:20:37",
+    "date": "2026-01-14",
+    "type": "error",
+    "message": "Door Lock failed: HTTP 404",
+    "details": {}
+  },
+  {
+    "id": 89,
+    "timestamp": "2026-01-14T20:20:35.146624",
+    "time": "20:20:35",
+    "date": "2026-01-14",
+    "type": "error",
+    "message": "Door Unlock failed: HTTP 404",
+    "details": {}
+  },
+  {
+    "id": 88,
+    "timestamp": "2026-01-14T20:20:30.754816",
+    "time": "20:20:30",
+    "date": "2026-01-14",
+    "type": "error",
+    "message": "Door Unlock failed: HTTP 404",
+    "details": {}
+  },
+  {
+    "id": 87,
+    "timestamp": "2026-01-14T20:19:28.608322",
+    "time": "20:19:28",
+    "date": "2026-01-14",
+    "type": "error",
+    "message": "Door Unlock failed: Connection refused - check relay IP",
+    "details": {}
+  },
+  {
+    "id": 86,
+    "timestamp": "2026-01-14T20:18:50.850911",
+    "time": "20:18:50",
+    "date": "2026-01-14",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 85,
+    "timestamp": "2026-01-14T20:18:12.697958",
+    "time": "20:18:12",
+    "date": "2026-01-14",
+    "type": "error",
+    "message": "Door Unlock failed: Connection refused - check relay IP",
+    "details": {}
+  },
+  {
+    "id": 84,
+    "timestamp": "2026-01-14T20:18:08.640383",
+    "time": "20:18:08",
+    "date": "2026-01-14",
+    "type": "error",
+    "message": "Door Lock failed: Connection refused - check relay IP",
+    "details": {}
+  },
+  {
+    "id": 83,
+    "timestamp": "2026-01-14T20:18:01.498974",
+    "time": "20:18:01",
+    "date": "2026-01-14",
+    "type": "error",
+    "message": "Door Unlock failed: Connection refused - check relay IP",
+    "details": {}
+  },
+  {
+    "id": 82,
+    "timestamp": "2026-01-14T20:16:44.414990",
+    "time": "20:16:44",
+    "date": "2026-01-14",
+    "type": "error",
+    "message": "Door Unlock failed: Connection refused - check relay IP",
+    "details": {}
+  },
+  {
+    "id": 81,
+    "timestamp": "2026-01-14T20:16:41.211475",
+    "time": "20:16:41",
+    "date": "2026-01-14",
+    "type": "error",
+    "message": "Door Unlock failed: Connection refused - check relay IP",
+    "details": {}
+  },
+  {
+    "id": 80,
+    "timestamp": "2026-01-14T20:16:10.016960",
+    "time": "20:16:10",
+    "date": "2026-01-14",
+    "type": "system",
+    "message": "Perimeter monitoring started",
+    "details": {}
+  },
+  {
+    "id": 79,
+    "timestamp": "2026-01-14T20:16:10.008212",
+    "time": "20:16:10",
+    "date": "2026-01-14",
+    "type": "system",
+    "message": "Entrance monitoring started",
+    "details": {}
+  },
+  {
+    "id": 78,
+    "timestamp": "2026-01-14T20:16:09.998735",
+    "time": "20:16:09",
+    "date": "2026-01-14",
+    "type": "system",
+    "message": "Security system started",
+    "details": {}
+  },
+  {
+    "id": 77,
+    "timestamp": "2026-01-14T20:16:09.992394",
+    "time": "20:16:09",
+    "date": "2026-01-14",
+    "type": "system",
+    "message": "Face recognition initialized",
+    "details": {
+      "faces_loaded": 2
+    }
+  },
+  {
+    "id": 76,
+    "timestamp": "2026-01-14T20:15:13.399491",
+    "time": "20:15:13",
+    "date": "2026-01-14",
+    "type": "error",
+    "message": "Door Unlock failed: Connection refused - check relay IP",
+    "details": {}
+  },
+  {
+    "id": 75,
+    "timestamp": "2026-01-14T20:15:10.987844",
+    "time": "20:15:10",
+    "date": "2026-01-14",
+    "type": "error",
+    "message": "Door Unlock failed: Connection refused - check relay IP",
+    "details": {}
+  },
+  {
+    "id": 74,
+    "timestamp": "2026-01-14T20:15:08.599752",
+    "time": "20:15:08",
+    "date": "2026-01-14",
+    "type": "error",
+    "message": "Door Unlock failed: Connection refused - check relay IP",
+    "details": {}
+  },
+  {
+    "id": 73,
+    "timestamp": "2026-01-14T20:14:45.223938",
+    "time": "20:14:45",
+    "date": "2026-01-14",
+    "type": "error",
+    "message": "Door Unlock failed: HTTP 404",
+    "details": {}
+  },
+  {
+    "id": 72,
+    "timestamp": "2026-01-14T20:14:43.195443",
+    "time": "20:14:43",
+    "date": "2026-01-14",
+    "type": "error",
+    "message": "Door Unlock failed: HTTP 404",
+    "details": {}
+  },
+  {
+    "id": 71,
+    "timestamp": "2026-01-14T20:14:34.161400",
+    "time": "20:14:34",
+    "date": "2026-01-14",
+    "type": "error",
+    "message": "Door Lock failed: HTTP 404",
+    "details": {}
+  },
+  {
+    "id": 70,
+    "timestamp": "2026-01-14T20:14:30.879498",
+    "time": "20:14:30",
+    "date": "2026-01-14",
+    "type": "error",
+    "message": "Door Unlock failed: HTTP 404",
+    "details": {}
+  },
+  {
+    "id": 69,
+    "timestamp": "2026-01-14T20:14:21.473280",
+    "time": "20:14:21",
+    "date": "2026-01-14",
+    "type": "error",
+    "message": "Door Unlock failed: HTTP 404",
+    "details": {}
+  },
+  {
+    "id": 68,
+    "timestamp": "2026-01-14T20:14:20.229376",
+    "time": "20:14:20",
+    "date": "2026-01-14",
+    "type": "relay",
+    "message": "Door Lock - Success",
+    "details": {}
+  },
+  {
+    "id": 67,
+    "timestamp": "2026-01-14T20:14:18.622246",
+    "time": "20:14:18",
+    "date": "2026-01-14",
+    "type": "relay",
+    "message": "Door Lock - Success",
+    "details": {}
+  },
+  {
+    "id": 66,
+    "timestamp": "2026-01-14T20:14:15.109543",
+    "time": "20:14:15",
+    "date": "2026-01-14",
+    "type": "relay",
+    "message": "Door Unlock - Success",
+    "details": {}
+  },
+  {
+    "id": 65,
+    "timestamp": "2026-01-14T20:14:10.821423",
+    "time": "20:14:10",
+    "date": "2026-01-14",
+    "type": "relay",
+    "message": "Door Lock - Success",
+    "details": {}
+  },
+  {
+    "id": 64,
+    "timestamp": "2026-01-14T20:14:05.276196",
+    "time": "20:14:05",
+    "date": "2026-01-14",
+    "type": "error",
+    "message": "Door Lock failed: Connection refused - check relay IP",
+    "details": {}
+  },
+  {
+    "id": 63,
+    "timestamp": "2026-01-14T20:14:02.399207",
+    "time": "20:14:02",
+    "date": "2026-01-14",
+    "type": "error",
+    "message": "Door Lock failed: HTTP 404",
+    "details": {}
+  },
+  {
+    "id": 62,
+    "timestamp": "2026-01-14T20:13:59.743881",
+    "time": "20:13:59",
+    "date": "2026-01-14",
+    "type": "error",
+    "message": "Door Unlock failed: HTTP 404",
+    "details": {}
+  },
+  {
+    "id": 61,
+    "timestamp": "2026-01-14T17:46:36.654117",
+    "time": "17:46:36",
+    "date": "2026-01-14",
+    "type": "error",
+    "message": "Door Unlock failed: Connection refused - check relay IP",
+    "details": {}
+  },
+  {
+    "id": 60,
+    "timestamp": "2026-01-14T17:46:34.601629",
+    "time": "17:46:34",
+    "date": "2026-01-14",
+    "type": "access_granted",
+    "message": "Access granted: harry",
+    "details": {
+      "confidence": "38.17%"
+    }
+  },
+  {
+    "id": 59,
+    "timestamp": "2026-01-14T17:46:32.991774",
+    "time": "17:46:32",
+    "date": "2026-01-14",
+    "type": "error",
+    "message": "Door Unlock failed: Connection refused - check relay IP",
+    "details": {}
+  },
+  {
+    "id": 58,
+    "timestamp": "2026-01-14T17:46:30.950006",
+    "time": "17:46:30",
+    "date": "2026-01-14",
+    "type": "access_granted",
+    "message": "Access granted: harry",
+    "details": {
+      "confidence": "41.30%"
+    }
+  },
+  {
+    "id": 57,
+    "timestamp": "2026-01-14T17:46:29.278907",
+    "time": "17:46:29",
+    "date": "2026-01-14",
+    "type": "error",
+    "message": "Door Unlock failed: Connection refused - check relay IP",
+    "details": {}
+  },
+  {
+    "id": 56,
+    "timestamp": "2026-01-14T17:46:27.219831",
+    "time": "17:46:27",
+    "date": "2026-01-14",
+    "type": "access_granted",
+    "message": "Access granted: harry",
+    "details": {
+      "confidence": "40.44%"
+    }
+  },
+  {
+    "id": 55,
+    "timestamp": "2026-01-14T17:46:25.670492",
+    "time": "17:46:25",
+    "date": "2026-01-14",
+    "type": "error",
+    "message": "Door Unlock failed: Connection refused - check relay IP",
+    "details": {}
+  },
+  {
+    "id": 54,
+    "timestamp": "2026-01-14T17:46:23.619656",
+    "time": "17:46:23",
+    "date": "2026-01-14",
+    "type": "access_granted",
+    "message": "Access granted: collins",
+    "details": {
+      "confidence": "45.87%"
+    }
+  },
+  {
+    "id": 53,
+    "timestamp": "2026-01-14T17:46:22.007433",
+    "time": "17:46:22",
+    "date": "2026-01-14",
+    "type": "error",
+    "message": "Door Unlock failed: Connection refused - check relay IP",
+    "details": {}
+  },
+  {
+    "id": 52,
+    "timestamp": "2026-01-14T17:46:19.959678",
+    "time": "17:46:19",
+    "date": "2026-01-14",
+    "type": "access_granted",
+    "message": "Access granted: harry",
+    "details": {
+      "confidence": "44.56%"
+    }
+  },
+  {
+    "id": 51,
+    "timestamp": "2026-01-14T17:46:18.396250",
+    "time": "17:46:18",
+    "date": "2026-01-14",
+    "type": "error",
+    "message": "Door Unlock failed: Connection refused - check relay IP",
+    "details": {}
+  },
+  {
+    "id": 50,
+    "timestamp": "2026-01-14T17:46:16.351227",
+    "time": "17:46:16",
+    "date": "2026-01-14",
+    "type": "access_granted",
+    "message": "Access granted: collins",
+    "details": {
+      "confidence": "42.23%"
+    }
+  },
+  {
+    "id": 49,
+    "timestamp": "2026-01-14T17:46:14.798730",
+    "time": "17:46:14",
+    "date": "2026-01-14",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "21.80%"
+    }
+  },
+  {
+    "id": 48,
+    "timestamp": "2026-01-14T17:46:13.241946",
+    "time": "17:46:13",
+    "date": "2026-01-14",
+    "type": "error",
+    "message": "Door Unlock failed: Connection refused - check relay IP",
+    "details": {}
+  },
+  {
+    "id": 47,
+    "timestamp": "2026-01-14T17:46:11.201394",
+    "time": "17:46:11",
+    "date": "2026-01-14",
+    "type": "access_granted",
+    "message": "Access granted: harry",
+    "details": {
+      "confidence": "37.38%"
+    }
+  },
+  {
+    "id": 46,
+    "timestamp": "2026-01-14T17:46:08.115241",
+    "time": "17:46:08",
+    "date": "2026-01-14",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "27.38%"
+    }
+  },
+  {
+    "id": 45,
+    "timestamp": "2026-01-14T17:45:43.847889",
+    "time": "17:45:43",
+    "date": "2026-01-14",
+    "type": "error",
+    "message": "Relay test: Not responding",
+    "details": {}
+  },
+  {
+    "id": 44,
+    "timestamp": "2026-01-14T17:45:12.269896",
+    "time": "17:45:12",
+    "date": "2026-01-14",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 43,
+    "timestamp": "2026-01-14T17:45:10.111151",
+    "time": "17:45:10",
+    "date": "2026-01-14",
+    "type": "system",
+    "message": "Perimeter monitoring started",
+    "details": {}
+  },
+  {
+    "id": 42,
+    "timestamp": "2026-01-14T17:45:10.106952",
+    "time": "17:45:10",
+    "date": "2026-01-14",
+    "type": "system",
+    "message": "Entrance monitoring started",
+    "details": {}
+  },
+  {
+    "id": 41,
+    "timestamp": "2026-01-14T17:45:10.103047",
+    "time": "17:45:10",
+    "date": "2026-01-14",
+    "type": "system",
+    "message": "Security system started",
+    "details": {}
+  },
+  {
+    "id": 40,
+    "timestamp": "2026-01-14T17:45:10.100974",
+    "time": "17:45:10",
+    "date": "2026-01-14",
+    "type": "system",
+    "message": "Face recognition initialized",
+    "details": {
+      "faces_loaded": 2
+    }
+  },
+  {
+    "id": 39,
+    "timestamp": "2026-01-14T17:41:39.656715",
+    "time": "17:41:39",
+    "date": "2026-01-14",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 38,
+    "timestamp": "2026-01-14T17:41:11.376480",
+    "time": "17:41:11",
+    "date": "2026-01-14",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "8.77%"
+    }
+  },
+  {
+    "id": 37,
+    "timestamp": "2026-01-14T17:41:06.481735",
+    "time": "17:41:06",
+    "date": "2026-01-14",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "7.68%"
+    }
+  },
+  {
+    "id": 36,
+    "timestamp": "2026-01-14T17:41:04.836224",
+    "time": "17:41:04",
+    "date": "2026-01-14",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "9.64%"
+    }
+  },
+  {
+    "id": 35,
+    "timestamp": "2026-01-14T17:40:36.396364",
+    "time": "17:40:36",
+    "date": "2026-01-14",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 34,
+    "timestamp": "2026-01-14T17:39:58.116409",
+    "time": "17:39:58",
+    "date": "2026-01-14",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 33,
+    "timestamp": "2026-01-14T17:39:49.688941",
+    "time": "17:39:49",
+    "date": "2026-01-14",
+    "type": "access_denied",
+    "message": "Unknown face detected",
+    "details": {
+      "confidence": "19.45%"
+    }
+  },
+  {
+    "id": 32,
+    "timestamp": "2026-01-14T17:39:46.015065",
+    "time": "17:39:46",
+    "date": "2026-01-14",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 31,
+    "timestamp": "2026-01-14T17:39:10.987587",
+    "time": "17:39:10",
+    "date": "2026-01-14",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 30,
+    "timestamp": "2026-01-14T17:37:44.409702",
+    "time": "17:37:44",
+    "date": "2026-01-14",
+    "type": "system",
+    "message": "Perimeter monitoring started",
+    "details": {}
+  },
+  {
+    "id": 29,
+    "timestamp": "2026-01-14T17:37:44.406632",
+    "time": "17:37:44",
+    "date": "2026-01-14",
+    "type": "system",
+    "message": "Entrance monitoring started",
+    "details": {}
+  },
+  {
+    "id": 28,
+    "timestamp": "2026-01-14T17:37:44.403663",
+    "time": "17:37:44",
+    "date": "2026-01-14",
+    "type": "system",
+    "message": "Security system started",
+    "details": {}
+  },
+  {
+    "id": 27,
+    "timestamp": "2026-01-14T17:37:44.402170",
+    "time": "17:37:44",
+    "date": "2026-01-14",
+    "type": "system",
+    "message": "Face recognition initialized",
+    "details": {
+      "faces_loaded": 2
+    }
+  },
+  {
+    "id": 26,
+    "timestamp": "2026-01-14T17:35:49.496341",
+    "time": "17:35:49",
+    "date": "2026-01-14",
+    "type": "error",
+    "message": "Door Unlock failed: Connection refused - check relay IP",
+    "details": {}
+  },
+  {
+    "id": 25,
+    "timestamp": "2026-01-14T17:35:40.429824",
+    "time": "17:35:40",
+    "date": "2026-01-14",
+    "type": "error",
+    "message": "Door Unlock failed: Connection refused - check relay IP",
+    "details": {}
+  },
+  {
+    "id": 24,
+    "timestamp": "2026-01-14T17:35:33.664897",
+    "time": "17:35:33",
+    "date": "2026-01-14",
+    "type": "error",
+    "message": "Alarm ON failed: Connection refused - check relay IP",
+    "details": {}
+  },
+  {
+    "id": 23,
+    "timestamp": "2026-01-14T17:34:04.481190",
+    "time": "17:34:04",
+    "date": "2026-01-14",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 22,
+    "timestamp": "2026-01-14T17:33:47.010000",
+    "time": "17:33:47",
+    "date": "2026-01-14",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 21,
+    "timestamp": "2026-01-14T17:28:52.113344",
+    "time": "17:28:52",
+    "date": "2026-01-14",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 20,
+    "timestamp": "2026-01-14T17:27:40.350742",
+    "time": "17:27:40",
+    "date": "2026-01-14",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 19,
+    "timestamp": "2026-01-14T17:27:25.030367",
+    "time": "17:27:25",
+    "date": "2026-01-14",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 18,
+    "timestamp": "2026-01-14T17:26:09.471676",
+    "time": "17:26:09",
+    "date": "2026-01-14",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 17,
+    "timestamp": "2026-01-14T17:24:55.446011",
+    "time": "17:24:55",
+    "date": "2026-01-14",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 16,
+    "timestamp": "2026-01-14T17:23:56.230423",
+    "time": "17:23:56",
+    "date": "2026-01-14",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 15,
+    "timestamp": "2026-01-14T17:23:22.174263",
+    "time": "17:23:22",
+    "date": "2026-01-14",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 14,
+    "timestamp": "2026-01-14T17:23:10.809824",
+    "time": "17:23:10",
+    "date": "2026-01-14",
+    "type": "error",
+    "message": "Door Unlock failed: Connection refused - check relay IP",
+    "details": {}
+  },
+  {
+    "id": 13,
+    "timestamp": "2026-01-14T17:22:52.315200",
+    "time": "17:22:52",
+    "date": "2026-01-14",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 12,
+    "timestamp": "2026-01-14T17:22:22.977586",
+    "time": "17:22:22",
+    "date": "2026-01-14",
+    "type": "error",
+    "message": "Alarm ON failed: Connection refused - check relay IP",
+    "details": {}
+  },
+  {
+    "id": 11,
+    "timestamp": "2026-01-14T17:21:51.455738",
+    "time": "17:21:51",
+    "date": "2026-01-14",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 10,
+    "timestamp": "2026-01-14T17:21:05.381883",
+    "time": "17:21:05",
+    "date": "2026-01-14",
+    "type": "motion_detected",
+    "message": "Motion detected on perimeter",
+    "details": {}
+  },
+  {
+    "id": 9,
+    "timestamp": "2026-01-14T17:20:21.368521",
+    "time": "17:20:21",
+    "date": "2026-01-14",
+    "type": "error",
+    "message": "Relay test: Not responding",
+    "details": {}
+  },
+  {
+    "id": 8,
+    "timestamp": "2026-01-14T17:20:09.506834",
+    "time": "17:20:09",
+    "date": "2026-01-14",
+    "type": "error",
+    "message": "Alarm ON failed: Connection refused - check relay IP",
+    "details": {}
+  },
+  {
+    "id": 7,
+    "timestamp": "2026-01-14T17:19:24.600899",
+    "time": "17:19:24",
+    "date": "2026-01-14",
+    "type": "error",
+    "message": "Door Unlock failed: Connection refused - check relay IP",
+    "details": {}
+  },
+  {
+    "id": 6,
+    "timestamp": "2026-01-14T17:17:47.132515",
+    "time": "17:17:47",
+    "date": "2026-01-14",
+    "type": "system",
+    "message": "Perimeter monitoring started",
+    "details": {}
+  },
+  {
+    "id": 5,
+    "timestamp": "2026-01-14T17:17:47.130984",
+    "time": "17:17:47",
+    "date": "2026-01-14",
+    "type": "system",
+    "message": "Entrance monitoring started",
+    "details": {}
+  },
+  {
+    "id": 4,
+    "timestamp": "2026-01-14T17:17:47.129921",
+    "time": "17:17:47",
+    "date": "2026-01-14",
+    "type": "system",
+    "message": "Security system started",
+    "details": {}
+  },
+  {
+    "id": 3,
+    "timestamp": "2026-01-14T17:17:47.129130",
+    "time": "17:17:47",
+    "date": "2026-01-14",
+    "type": "system",
+    "message": "Face recognition initialized",
+    "details": {
+      "faces_loaded": 2
+    }
+  },
+  {
+    "id": 2,
+    "timestamp": "2026-01-14T17:17:47.127901",
+    "time": "17:17:47",
+    "date": "2026-01-14",
+    "type": "face_enrolled",
+    "message": "Enrolled: harry",
+    "details": {}
+  },
+  {
+    "id": 1,
+    "timestamp": "2026-01-14T17:17:46.871964",
+    "time": "17:17:46",
+    "date": "2026-01-14",
+    "type": "face_enrolled",
+    "message": "Enrolled: collins",
+    "details": {}
+  }
+]

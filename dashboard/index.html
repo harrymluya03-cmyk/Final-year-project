@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security System Dashboard</title>
+    <script src="https://cdn.socket.io/4.0.0/socket.io.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            color: #fff;
+            padding: 20px;
+        }
+        .header {
+            text-align: center;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        .header h1 { color: #e94560; font-size: 2em; }
+        .header .subtitle { color: #888; font-size: 0.9em; margin-top: 5px; }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .card-title {
+            font-size: 1.3em;
+            color: #e94560;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .status-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .status-item {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .status-item .label { color: #888; font-size: 0.9em; }
+        .status-item .value { font-size: 1.4em; font-weight: bold; margin-top: 5px; }
+        .status-locked { color: #00ff88; }
+        .status-unlocked { color: #ff4444; }
+        .status-armed { color: #00ff88; }
+        .status-disarmed { color: #ffaa00; }
+        .status-online { color: #00ff88; }
+        .status-offline { color: #ff4444; }
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            margin: 5px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 5px 20px rgba(0,0,0,0.3); }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+        .btn-success { background: linear-gradient(135deg, #11998e, #38ef7d); color: white; }
+        .btn-danger { background: linear-gradient(135deg, #eb3349, #f45c43); color: white; }
+        .btn-warning { background: linear-gradient(135deg, #f093fb, #f5576c); color: white; }
+        .btn-primary { background: linear-gradient(135deg, #667eea, #764ba2); color: white; }
+        .btn-secondary { background: rgba(255,255,255,0.1); color: #888; border: 1px solid rgba(255,255,255,0.2); }
+        .btn-small { padding: 8px 16px; font-size: 0.9em; }
+        .controls { display: flex; flex-wrap: wrap; gap: 10px; }
+        .camera-feed {
+            width: 100%;
+            height: 250px;
+            background: #000;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            margin-bottom: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+        .camera-feed img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+        .camera-feed .loading-text {
+            position: absolute;
+            text-align: center;
+        }
+        .camera-feed .loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid rgba(255,255,255,0.2);
+            border-top-color: #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+        .camera-ip-display {
+            font-size: 0.85em;
+            color: #888;
+            margin-top: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .camera-controls {
+            display: flex;
+            gap: 5px;
+        }
+        .camera-controls button {
+            padding: 5px 10px;
+            font-size: 0.8em;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: #fff;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .camera-controls button:hover {
+            background: rgba(255,255,255,0.2);
+        }
+        .camera-controls button.active {
+            background: #667eea;
+            border-color: #667eea;
+        }
+        .alerts-list { max-height: 300px; overflow-y: auto; }
+        .alert-item {
+            background: rgba(0,0,0,0.3);
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-left: 4px solid;
+        }
+        .alert-danger { border-color: #ff4444; }
+        .alert-warning { border-color: #ffaa00; }
+        .alert-success { border-color: #00ff88; }
+        .alert-info { border-color: #4dabf7; }
+        .alert-time { font-size: 0.8em; color: #888; margin-top: 5px; }
+        .faces-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 15px;
+        }
+        .face-item {
+            background: rgba(0,0,0,0.3);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .face-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-size: 1.5em;
+            overflow: hidden;
+        }
+        .face-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .face-name { font-size: 0.9em; word-break: break-word; }
+        .add-face-form {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        .form-group { margin-bottom: 15px; }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #888;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(0,0,0,0.3);
+            color: #fff;
+        }
+        .file-input-wrapper input[type=file] {
+            width: 100%;
+            padding: 15px;
+            background: rgba(0,0,0,0.3);
+            border: 2px dashed rgba(255,255,255,0.3);
+            border-radius: 8px;
+            color: #fff;
+            cursor: pointer;
+        }
+        .selected-files {
+            margin-top: 10px;
+            padding: 10px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 8px;
+            max-height: 150px;
+            overflow-y: auto;
+        }
+        .selected-file {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 5px;
+            margin-bottom: 5px;
+        }
+        .selected-file input {
+            flex: 1;
+            margin-left: 10px;
+            padding: 5px;
+            background: rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 4px;
+            color: #fff;
+        }
+        .upload-mode-toggle {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        .upload-mode-toggle button {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(0,0,0,0.2);
+            color: #888;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .upload-mode-toggle button.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-color: transparent;
+        }
+        .connection-status {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        .online { background: #00ff88; }
+        .offline { background: #ff4444; }
+        .intrusion-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(255,0,0,0.9);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            animation: flash 0.5s infinite;
+        }
+        .intrusion-overlay h2 { font-size: 3em; margin-bottom: 20px; }
+        .hidden { display: none !important; }
+        @keyframes flash {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #fff;
+            border-radius: 50%;
+            border-top-color: transparent;
+            animation: spin 1s linear infinite;
+        }
+        .login-section {
+            text-align: center;
+            padding: 40px 20px;
+        }
+        .login-section .lock-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+        }
+        .login-section p {
+            color: #888;
+            margin-bottom: 20px;
+        }
+        .login-form {
+            max-width: 300px;
+            margin: 0 auto;
+        }
+        .login-form input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 8px;
+            background: rgba(0,0,0,0.3);
+            color: #fff;
+            text-align: center;
+            font-size: 1.1em;
+        }
+        .admin-badge {
+            background: linear-gradient(135deg, #11998e, #38ef7d);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.7em;
+            margin-left: 10px;
+        }
+        .logout-btn {
+            background: none;
+            border: 1px solid rgba(255,255,255,0.2);
+            color: #888;
+            padding: 5px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.8em;
+        }
+        .refresh-btn {
+            background: none;
+            border: 1px solid rgba(255,255,255,0.2);
+            color: #888;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9em;
+        }
+        .relay-section {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        .relay-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 8px;
+        }
+        .relay-ip { color: #888; font-size: 0.9em; }
+        .test-buttons { display: flex; gap: 10px; flex-wrap: wrap; }
+        .settings-section {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        .settings-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .settings-row label { color: #888; }
+        .settings-row input {
+            width: 80px;
+            padding: 8px;
+            border-radius: 5px;
+            border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(0,0,0,0.3);
+            color: #fff;
+            text-align: center;
+        }
+        .pulse { animation: pulse 2s infinite; }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body>
+    <div id="intrusion-overlay" class="intrusion-overlay hidden">
+        <h2>⚠️ INTRUSION DETECTED!</h2>
+        <p style="font-size: 1.5em; margin-bottom: 30px;">Motion detected on perimeter</p>
+        <button class="btn btn-warning" onclick="silenceAlarm()" style="font-size: 1.3em; padding: 15px 30px;">
+            🔕 SILENCE ALARM
+        </button>
+        <button class="btn btn-danger" onclick="disarmAlarm()" style="font-size: 1em; padding: 10px 20px; margin-top: 15px;">
+            🛡️ DISARM SYSTEM
+        </button>
+    </div>
+
+    <div class="header">
+        <h1>🔐 IoT Based Anti-Theft Security System</h1>
+        <p class="subtitle">With Integrated Perimeter Fence Monitoring & Face Recognition</p>
+        <p style="margin-top: 15px;">
+            <span class="connection-status" id="server-status"></span>
+            Server: <span id="server-status-text">Connecting...</span>
+        </p>
+    </div>
+
+    <div class="grid">
+        <!-- Control Panel -->
+        <div class="card">
+            <div class="card-title">🎛️ System Controls</div>
+
+            <div class="status-grid">
+                <div class="status-item">
+                    <div class="label">Door Status</div>
+                    <div class="value" id="door-status">--</div>
+                </div>
+                <div class="status-item">
+                    <div class="label">Alarm Status</div>
+                    <div class="value" id="alarm-status">--</div>
+                </div>
+                <div class="status-item">
+                    <div class="label">Last Access</div>
+                    <div class="value" id="last-access" style="font-size: 1em;">None</div>
+                </div>
+                <div class="status-item">
+                    <div class="label">Relay Controller</div>
+                    <div class="value" id="relay-status">--</div>
+                </div>
+            </div>
+
+            <div style="margin-bottom: 15px;">
+                <div style="color: #888; margin-bottom: 10px; font-size: 0.9em;">🚪 Door Control</div>
+                <div class="controls">
+                    <button class="btn btn-success" onclick="unlockDoor()" id="unlock-btn">🔓 Unlock Door</button>
+                    <button class="btn btn-danger" onclick="lockDoor()" id="lock-btn">🔒 Lock Door</button>
+                </div>
+            </div>
+
+            <div style="margin-bottom: 15px;">
+                <div style="color: #888; margin-bottom: 10px; font-size: 0.9em;">🛡️ Alarm Control</div>
+                <div class="controls">
+                    <button class="btn btn-success" onclick="armAlarm()" id="arm-btn">🛡️ Arm System</button>
+                    <button class="btn btn-warning" onclick="disarmAlarm()" id="disarm-btn">⚠️ Disarm System</button>
+                </div>
+            </div>
+
+            <div class="relay-section">
+                <div style="color: #888; margin-bottom: 10px; font-size: 0.9em;">🔌 Relay Controller</div>
+                <div class="relay-info">
+                    <div class="relay-ip">IP: <span id="relay-ip-display">--</span></div>
+                    <div style="display: flex; align-items: center; gap: 5px;">
+                        <span class="connection-status" id="relay-status-indicator"></span>
+                        <span id="relay-status-text">--</span>
+                    </div>
+                </div>
+                <div class="test-buttons">
+                    <button class="btn btn-secondary btn-small" onclick="testDoorRelay()">🧪 Test Door</button>
+                    <button class="btn btn-secondary btn-small" onclick="testAlarmRelay()">🧪 Test Alarm</button>
+                    <button class="btn btn-secondary btn-small" onclick="checkRelayStatus()">🔄 Check</button>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <div style="color: #888; margin-bottom: 10px; font-size: 0.9em;">⚙️ Settings</div>
+                <div class="settings-row">
+                    <label>Auto-Lock Delay (sec):</label>
+                    <input type="number" id="auto-lock-delay" value="30" min="5" max="300" onchange="updateSettings()">
+                </div>
+            </div>
+        </div>
+
+        <!-- Perimeter Camera -->
+        <div class="card">
+            <div class="card-title">
+                <span>📹 Perimeter Camera (Stream) <span class="connection-status" id="perimeter-status"></span></span>
+                <button class="refresh-btn" onclick="loadStreamCamera('perimeter')">🔄 Reconnect</button>
+            </div>
+            <div class="camera-feed" id="perimeter-feed">
+                <div class="loading-text">
+                    <div class="loading-spinner"></div>
+                    <div>Connecting to stream...</div>
+                </div>
+            </div>
+            <div class="camera-ip-display">
+                <span>IP: <span id="perimeter-ip-display">--</span> (Stream Mode)</span>
+            </div>
+        </div>
+
+        <!-- Entrance Camera -->
+        <div class="card">
+            <div class="card-title">
+                <span>🚪 Entrance Camera (Face Recognition) <span class="connection-status" id="entrance-status"></span></span>
+                <button class="refresh-btn" onclick="refreshCamera('entrance')">🔄 Refresh</button>
+            </div>
+            <div class="camera-feed" id="entrance-feed">
+                <div class="loading-text">
+                    <div class="loading-spinner"></div>
+                    <div>Connecting to camera...</div>
+                </div>
+            </div>
+            <div class="camera-ip-display">
+                <span>IP: <span id="entrance-ip-display">--</span></span>
+                <div class="camera-controls">
+                    <button onclick="toggleAutoRefresh('entrance')" id="entrance-auto-btn">Auto: OFF</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Authorized Faces -->
+        <div class="card">
+            <div class="card-title">
+                <span>👤 Authorized Faces <span id="admin-badge" class="admin-badge hidden">ADMIN</span></span>
+                <span>
+                    <span id="face-count">0</span> registered
+                    <button id="logout-btn" class="logout-btn hidden" onclick="adminLogout()">Logout</button>
+                </span>
+            </div>
+
+            <div id="login-section" class="login-section">
+                <div class="lock-icon">🔒</div>
+                <p>Enter admin password to manage faces.</p>
+                <div class="login-form">
+                    <input type="password" id="admin-password" placeholder="Password (default: admin123)" onkeypress="if(event.key==='Enter')adminLogin()">
+                    <button class="btn btn-primary" onclick="adminLogin()" style="width: 100%;" id="login-btn">🔓 Unlock</button>
+                </div>
+            </div>
+
+            <div id="faces-section" class="hidden">
+                <div class="faces-grid" id="faces-list">
+                    <p style="color: #888;">No faces registered</p>
+                </div>
+
+                <div class="add-face-form">
+                    <div class="upload-mode-toggle">
+                        <button id="single-mode-btn" class="active" onclick="setUploadMode('single')">Single</button>
+                        <button id="bulk-mode-btn" onclick="setUploadMode('bulk')">Multiple</button>
+                    </div>
+
+                    <div id="single-upload-form">
+                        <div class="form-group">
+                            <label>Name:</label>
+                            <input type="text" id="new-face-name" placeholder="Enter name">
+                        </div>
+                        <div class="form-group">
+                            <label>Photo:</label>
+                            <input type="file" id="new-face-image" accept="image/*">
+                        </div>
+                        <button class="btn btn-primary" onclick="addSingleFace()" style="width: 100%;">➕ Add Face</button>
+                    </div>
+
+                    <div id="bulk-upload-form" class="hidden">
+                        <div class="form-group">
+                            <label>Select Photos:</label>
+                            <input type="file" id="bulk-face-images" accept="image/*" multiple onchange="handleBulkFileSelect(event)">
+                        </div>
+                        <div id="selected-files-list" class="selected-files hidden"></div>
+                        <button class="btn btn-primary" onclick="addMultipleFaces()" style="width: 100%; margin-top: 10px;">➕ Add All</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Alerts -->
+        <div class="card" style="grid-column: span 2;">
+            <div class="card-title">
+                🚨 Recent Alerts
+                <button class="btn btn-danger btn-small" onclick="clearAlerts()">Clear All</button>
+            </div>
+            <div class="alerts-list" id="alerts-list">
+                <div class="alert-item alert-info">
+                    <div>System ready - waiting for events...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = window.location.origin;
+        let socket;
+        let systemState = {};
+        let cameraConfig = {};
+        let relayConfig = {};
+        let selectedFiles = [];
+        let uploadMode = 'single';
+        let isAdminAuthenticated = false;
+        
+        // Camera auto-refresh
+        let cameraIntervals = {
+            perimeter: null,
+            entrance: null
+        };
+        let cameraAutoRefresh = {
+            perimeter: false,
+            entrance: false
+        };
+
+        // ============================================
+        // INITIALIZATION
+        // ============================================
+        document.addEventListener('DOMContentLoaded', () => {
+            initSocket();
+            loadCameraConfig();
+            loadRelayConfig();
+            loadSettings();
+            loadAlerts();
+            loadStatus();
+            checkAdminStatus();
+        });
+
+        function initSocket() {
+            socket = io(API_BASE, {
+                transports: ['websocket', 'polling'],
+                reconnection: true
+            });
+
+            socket.on('connect', () => {
+                document.getElementById('server-status').className = 'connection-status online';
+                document.getElementById('server-status-text').textContent = 'Connected';
+                socket.emit('request_status');
+            });
+
+            socket.on('disconnect', () => {
+                document.getElementById('server-status').className = 'connection-status offline';
+                document.getElementById('server-status-text').textContent = 'Disconnected';
+            });
+
+            socket.on('status_update', (state) => {
+                systemState = state;
+                updateUI();
+            });
+
+            socket.on('new_alert', (alert) => {
+                addAlertToList(alert);
+            });
+
+            socket.on('intrusion_detected', () => {
+                document.getElementById('intrusion-overlay').classList.remove('hidden');
+                playAlertSound();
+            });
+
+            socket.on('face_recognized', (data) => {
+                showNotification(`Access granted: ${data.name}`, 'success');
+            });
+        }
+
+        // ============================================
+        // CAMERA FUNCTIONS - STREAM & CAPTURE MODES
+        // ============================================
+        async function loadCameraConfig() {
+            try {
+                const res = await fetch(`${API_BASE}/api/cameras/config`);
+                cameraConfig = await res.json();
+
+                document.getElementById('perimeter-ip-display').textContent = cameraConfig.perimeter.ip;
+                document.getElementById('entrance-ip-display').textContent = cameraConfig.entrance.ip;
+
+                // Perimeter = STREAM mode (continuous)
+                loadStreamCamera('perimeter');
+                
+                // Entrance = CAPTURE mode (refresh)
+                refreshCamera('entrance');
+
+            } catch (error) {
+                console.error('Error loading camera config:', error);
+            }
+        }
+
+        // For STREAM mode (perimeter) - continuous MJPEG
+        function loadStreamCamera(camera) {
+            const feed = document.getElementById(`${camera}-feed`);
+            const config = cameraConfig[camera];
+            
+            if (!config || !config.stream_url) {
+                feed.innerHTML = '<div style="text-align:center;color:#666;">Camera not configured</div>';
+                return;
+            }
+
+            feed.innerHTML = `
+                <img src="${config.stream_url}" 
+                     alt="${camera} camera" 
+                     onload="cameraConnected('${camera}')"
+                     onerror="cameraError('${camera}')"
+                     style="max-width:100%;max-height:100%;">
+            `;
+        }
+
+        // For CAPTURE mode (entrance) - single image with refresh
+        function refreshCamera(camera) {
+            const feed = document.getElementById(`${camera}-feed`);
+            const config = cameraConfig[camera];
+            
+            if (!config) {
+                feed.innerHTML = '<div style="text-align:center;color:#666;">Camera not configured</div>';
+                return;
+            }
+
+            // Use capture URL with timestamp to prevent caching
+            const url = config.capture_url + '?t=' + Date.now();
+            
+            feed.innerHTML = `
+                <img src="${url}" 
+                     alt="${camera} camera" 
+                     onload="cameraConnected('${camera}')"
+                     onerror="cameraError('${camera}')"
+                     style="max-width:100%;max-height:100%;">
+            `;
+        }
+
+        function cameraConnected(camera) {
+            document.getElementById(`${camera}-status`).className = 'connection-status online';
+        }
+
+        function cameraError(camera) {
+            document.getElementById(`${camera}-status`).className = 'connection-status offline';
+            const feed = document.getElementById(`${camera}-feed`);
+            const config = cameraConfig[camera];
+            
+            feed.innerHTML = `
+                <div style="text-align:center;padding:20px;">
+                    <div style="font-size:2em;margin-bottom:10px;">📷</div>
+                    <div style="color:#ff4444;margin-bottom:10px;">Camera Offline</div>
+                    <div style="color:#666;font-size:0.9em;">IP: ${config?.ip || 'N/A'}</div>
+                    <button class="btn btn-primary btn-small" onclick="retryCamera('${camera}')" style="margin-top:15px;">🔄 Retry</button>
+                </div>
+            `;
+        }
+
+        function retryCamera(camera) {
+            const config = cameraConfig[camera];
+            if (config?.mode === 'stream') {
+                loadStreamCamera(camera);
+            } else {
+                refreshCamera(camera);
+            }
+        }
+
+        function toggleAutoRefresh(camera) {
+            // Only works for capture mode cameras
+            const config = cameraConfig[camera];
+            if (config?.mode === 'stream') {
+                showNotification('Stream mode - no auto-refresh needed', 'info');
+                return;
+            }
+
+            cameraAutoRefresh[camera] = !cameraAutoRefresh[camera];
+            const btn = document.getElementById(`${camera}-auto-btn`);
+            
+            if (cameraAutoRefresh[camera]) {
+                btn.textContent = 'Auto: ON';
+                btn.classList.add('active');
+                cameraIntervals[camera] = setInterval(() => refreshCamera(camera), 1000);
+                showNotification(`${camera} camera auto-refresh ON`, 'success');
+            } else {
+                btn.textContent = 'Auto: OFF';
+                btn.classList.remove('active');
+                clearInterval(cameraIntervals[camera]);
+                showNotification(`${camera} camera auto-refresh OFF`, 'info');
+            }
+        }
+
+        // ============================================
+        // STATUS & RELAY
+        // ============================================
+        async function loadStatus() {
+            try {
+                const res = await fetch(`${API_BASE}/api/status`);
+                systemState = await res.json();
+                updateUI();
+            } catch (error) {
+                console.error('Error loading status:', error);
+            }
+        }
+
+        async function loadRelayConfig() {
+            try {
+                const res = await fetch(`${API_BASE}/api/relay/config`);
+                relayConfig = await res.json();
+                document.getElementById('relay-ip-display').textContent = relayConfig.ip || '--';
+                updateRelayStatus(relayConfig.online);
+            } catch (error) {
+                console.error('Error loading relay config:', error);
+            }
+        }
+
+        async function checkRelayStatus() {
+            showNotification('Checking relay...', 'info');
+            try {
+                const res = await fetch(`${API_BASE}/api/relay/status`);
+                const data = await res.json();
+                updateRelayStatus(data.online);
+                showNotification(data.online ? 'Relay online' : 'Relay offline', data.online ? 'success' : 'error');
+            } catch (error) {
+                updateRelayStatus(false);
+                showNotification('Relay check failed', 'error');
+            }
+        }
+
+        function updateRelayStatus(online) {
+            document.getElementById('relay-status-indicator').className = `connection-status ${online ? 'online' : 'offline'}`;
+            document.getElementById('relay-status-text').textContent = online ? 'Online' : 'Offline';
+            document.getElementById('relay-status').textContent = online ? '✅ Online' : '❌ Offline';
+            document.getElementById('relay-status').className = `value ${online ? 'status-online' : 'status-offline'}`;
+        }
+
+        async function testDoorRelay() {
+            showNotification('Testing door relay...', 'info');
+            await fetch(`${API_BASE}/api/relay/test/door`, { method: 'POST' });
+        }
+
+        async function testAlarmRelay() {
+            showNotification('Testing alarm relay...', 'info');
+            await fetch(`${API_BASE}/api/relay/test/alarm`, { method: 'POST' });
+        }
+
+        async function loadSettings() {
+            try {
+                const res = await fetch(`${API_BASE}/api/settings`);
+                const data = await res.json();
+                document.getElementById('auto-lock-delay').value = data.auto_lock_delay || 30;
+            } catch (error) {}
+        }
+
+        async function updateSettings() {
+            const delay = document.getElementById('auto-lock-delay').value;
+            await fetch(`${API_BASE}/api/settings`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ auto_lock_delay: parseInt(delay) })
+            });
+            showNotification('Settings saved', 'success');
+        }
+
+        // ============================================
+        // UI UPDATE
+        // ============================================
+        function updateUI() {
+            // Door
+            const doorEl = document.getElementById('door-status');
+            doorEl.textContent = systemState.door_locked ? '🔒 LOCKED' : '🔓 UNLOCKED';
+            doorEl.className = `value ${systemState.door_locked ? 'status-locked' : 'status-unlocked'}`;
+
+            // Alarm
+            const alarmEl = document.getElementById('alarm-status');
+            if (systemState.alarm_triggered) {
+                alarmEl.textContent = '🚨 TRIGGERED';
+                alarmEl.className = 'value status-unlocked pulse';
+            } else {
+                alarmEl.textContent = systemState.alarm_armed ? '🛡️ ARMED' : '⚠️ DISARMED';
+                alarmEl.className = `value ${systemState.alarm_armed ? 'status-armed' : 'status-disarmed'}`;
+            }
+
+            // Last access
+            if (systemState.last_recognized_face) {
+                document.getElementById('last-access').textContent = systemState.last_recognized_face;
+            }
+
+            // Relay
+            updateRelayStatus(systemState.relay_online);
+
+            // Faces
+            document.getElementById('face-count').textContent = systemState.known_faces?.length || 0;
+            if (isAdminAuthenticated) updateFacesList();
+        }
+
+        function updateFacesList() {
+            const list = document.getElementById('faces-list');
+            const faces = systemState.known_faces || [];
+
+            if (faces.length === 0) {
+                list.innerHTML = '<p style="color:#888;grid-column:1/-1;">No faces registered</p>';
+                return;
+            }
+
+            list.innerHTML = faces.map(face => {
+                const name = face.name || face;
+                const filename = face.filename;
+                return `
+                    <div class="face-item">
+                        <div class="face-avatar">
+                            ${filename ? `<img src="${API_BASE}/api/faces/image/${filename}" onerror="this.parentElement.innerHTML='${name.charAt(0).toUpperCase()}'">` : name.charAt(0).toUpperCase()}
+                        </div>
+                        <div class="face-name">${name}</div>
+                        <button onclick="deleteFace('${encodeURIComponent(name)}')" style="background:none;border:none;color:#ff4444;cursor:pointer;margin-top:5px;font-size:0.8em;">✕ Remove</button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ============================================
+        // DOOR & ALARM CONTROLS
+        // ============================================
+        async function unlockDoor() {
+            const res = await fetch(`${API_BASE}/api/door/unlock`, { method: 'POST' });
+            const data = await res.json();
+            showNotification(data.message + ` (auto-locks in ${data.auto_lock_in}s)`, 'success');
+        }
+
+        async function lockDoor() {
+            await fetch(`${API_BASE}/api/door/lock`, { method: 'POST' });
+            showNotification('Door locked', 'success');
+        }
+
+        async function armAlarm() {
+            await fetch(`${API_BASE}/api/alarm/arm`, { method: 'POST' });
+            showNotification('System armed', 'success');
+        }
+
+        async function disarmAlarm() {
+            await fetch(`${API_BASE}/api/alarm/disarm`, { method: 'POST' });
+            document.getElementById('intrusion-overlay').classList.add('hidden');
+            showNotification('System disarmed', 'warning');
+        }
+
+        async function silenceAlarm() {
+            await fetch(`${API_BASE}/api/alarm/silence`, { method: 'POST' });
+            document.getElementById('intrusion-overlay').classList.add('hidden');
+            showNotification('Alarm silenced', 'info');
+        }
+
+        // ============================================
+        // ADMIN AUTH
+        // ============================================
+        async function checkAdminStatus() {
+            try {
+                const res = await fetch(`${API_BASE}/api/admin/check`, { credentials: 'include' });
+                const data = await res.json();
+                isAdminAuthenticated = data.authenticated;
+                updateAdminUI();
+            } catch (error) {}
+        }
+
+        async function adminLogin() {
+            const password = document.getElementById('admin-password').value;
+            if (!password) return showNotification('Enter password', 'error');
+
+            const res = await fetch(`${API_BASE}/api/admin/login`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                credentials: 'include',
+                body: JSON.stringify({ password })
+            });
+            const data = await res.json();
+
+            if (data.success) {
+                isAdminAuthenticated = true;
+                document.getElementById('admin-password').value = '';
+                updateAdminUI();
+                loadStatus();
+                showNotification('Login successful', 'success');
+            } else {
+                showNotification('Wrong password', 'error');
+            }
+        }
+
+        async function adminLogout() {
+            await fetch(`${API_BASE}/api/admin/logout`, { method: 'POST', credentials: 'include' });
+            isAdminAuthenticated = false;
+            updateAdminUI();
+            showNotification('Logged out', 'info');
+        }
+
+        function updateAdminUI() {
+            document.getElementById('login-section').classList.toggle('hidden', isAdminAuthenticated);
+            document.getElementById('faces-section').classList.toggle('hidden', !isAdminAuthenticated);
+            document.getElementById('admin-badge').classList.toggle('hidden', !isAdminAuthenticated);
+            document.getElementById('logout-btn').classList.toggle('hidden', !isAdminAuthenticated);
+        }
+
+        // ============================================
+        // FACE MANAGEMENT
+        // ============================================
+        function setUploadMode(mode) {
+            uploadMode = mode;
+            document.getElementById('single-mode-btn').classList.toggle('active', mode === 'single');
+            document.getElementById('bulk-mode-btn').classList.toggle('active', mode === 'bulk');
+            document.getElementById('single-upload-form').classList.toggle('hidden', mode !== 'single');
+            document.getElementById('bulk-upload-form').classList.toggle('hidden', mode !== 'bulk');
+        }
+
+        function handleBulkFileSelect(event) {
+            selectedFiles = Array.from(event.target.files).map(file => ({
+                file,
+                name: file.name.replace(/\.[^/.]+$/, '').replace(/_/g, ' ')
+            }));
+            renderSelectedFiles();
+        }
+
+        function renderSelectedFiles() {
+            const container = document.getElementById('selected-files-list');
+            if (selectedFiles.length === 0) {
+                container.classList.add('hidden');
+                return;
+            }
+            container.classList.remove('hidden');
+            container.innerHTML = selectedFiles.map((item, i) => `
+                <div class="selected-file">
+                    <span>📷 ${item.file.name}</span>
+                    <input type="text" value="${item.name}" onchange="selectedFiles[${i}].name=this.value">
+                    <button onclick="selectedFiles.splice(${i},1);renderSelectedFiles()" style="background:none;border:none;color:#ff4444;cursor:pointer;">✕</button>
+                </div>
+            `).join('');
+        }
+
+        async function addSingleFace() {
+            const name = document.getElementById('new-face-name').value.trim();
+            const file = document.getElementById('new-face-image').files[0];
+            if (!name || !file) return showNotification('Enter name and select photo', 'error');
+
+            const formData = new FormData();
+            formData.append('name', name);
+            formData.append('image', file);
+
+            const res = await fetch(`${API_BASE}/api/faces`, { method: 'POST', body: formData });
+            const data = await res.json();
+            showNotification(data.message, data.success ? 'success' : 'error');
+
+            if (data.success) {
+                document.getElementById('new-face-name').value = '';
+                document.getElementById('new-face-image').value = '';
+                loadStatus();
+            }
+        }
+
+        async function addMultipleFaces() {
+            if (selectedFiles.length === 0) return showNotification('Select files first', 'error');
+
+            const formData = new FormData();
+            selectedFiles.forEach(item => {
+                formData.append('images', item.file);
+                formData.append('names', item.name);
+            });
+
+            const res = await fetch(`${API_BASE}/api/faces/bulk`, { method: 'POST', body: formData });
+            const data = await res.json();
+            showNotification(data.message, data.success ? 'success' : 'error');
+
+            if (data.added?.length) {
+                selectedFiles = [];
+                document.getElementById('bulk-face-images').value = '';
+                renderSelectedFiles();
+                loadStatus();
+            }
+        }
+
+        async function deleteFace(name) {
+            if (!confirm(`Remove ${decodeURIComponent(name)}?`)) return;
+            await fetch(`${API_BASE}/api/faces/${name}`, { method: 'DELETE' });
+            showNotification('Face removed', 'success');
+            loadStatus();
+        }
+
+        // ============================================
+        // ALERTS
+        // ============================================
+        async function loadAlerts() {
+            try {
+                const res = await fetch(`${API_BASE}/api/alerts`);
+                const data = await res.json();
+                if (data.alerts?.length) {
+                    document.getElementById('alerts-list').innerHTML = '';
+                    data.alerts.forEach(addAlertToList);
+                }
+            } catch (error) {}
+        }
+
+        async function clearAlerts() {
+            await fetch(`${API_BASE}/api/alerts/clear`, { method: 'POST' });
+            document.getElementById('alerts-list').innerHTML = '<div class="alert-item alert-info"><div>Alerts cleared</div></div>';
+        }
+
+        function addAlertToList(alert) {
+            const list = document.getElementById('alerts-list');
+            const time = alert.timestamp ? new Date(alert.timestamp).toLocaleString() : 'Now';
+            list.insertAdjacentHTML('afterbegin', `
+                <div class="alert-item alert-${alert.type || 'info'}">
+                    <div>${alert.message}</div>
+                    <div class="alert-time">${time}</div>
+                </div>
+            `);
+        }
+
+        // ============================================
+        // UTILITIES
+        // ============================================
+        function showNotification(message, type = 'info') {
+            const colors = { success: '#11998e', error: '#eb3349', info: '#667eea', warning: '#f093fb' };
+            const div = document.createElement('div');
+            div.style.cssText = `position:fixed;top:20px;right:20px;background:${colors[type]};color:white;padding:15px 25px;border-radius:8px;z-index:9999;box-shadow:0 5px 20px rgba(0,0,0,0.3);`;
+            div.textContent = message;
+            document.body.appendChild(div);
+            setTimeout(() => div.remove(), 3000);
+        }
+
+        function playAlertSound() {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.frequency.value = 800;
+                gain.gain.value = 0.3;
+                osc.start();
+                setTimeout(() => osc.stop(), 500);
+            } catch (e) {}
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+[2026-01-10 10:14:22] [INFO] ============================================================
+[2026-01-10 10:14:22] [INFO] IoT Security System Starting...
+[2026-01-10 10:14:22] [INFO] ============================================================
+[2026-01-10 10:14:22] [INFO] Downloading face detection model...
+[2026-01-10 10:14:25] [INFO] Face detection model downloaded
+[2026-01-10 10:14:25] [INFO] Downloading face recognition model...
+[2026-01-10 10:14:42] [INFO] Face recognition model downloaded
+[2026-01-10 10:14:42] [INFO] Face recognition system initialized
+[2026-01-10 10:14:42] [INFO] Loading known faces...
+[2026-01-10 10:14:42] [INFO] Total: 0 people enrolled
+[2026-01-10 10:14:42] [INFO] Relay ESP32: 192.168.1.101
+[2026-01-10 10:14:42] [INFO] Entrance Cam: 172.16.95.209
+[2026-01-10 10:14:42] [INFO] Perimeter Cam: 192.168.1.103
+[2026-01-10 10:14:42] [INFO] Dashboard: http://localhost:5000
+[2026-01-10 10:14:42] [INFO] ============================================================
+[2026-01-10 10:14:44] [INFO] ============================================================
+[2026-01-10 10:14:44] [INFO] IoT Security System Starting...
+[2026-01-10 10:14:44] [INFO] ============================================================
+[2026-01-10 10:14:44] [INFO] Face recognition system initialized
+[2026-01-10 10:14:44] [INFO] Loading known faces...
+[2026-01-10 10:14:44] [INFO] Total: 0 people enrolled
+[2026-01-10 10:14:44] [INFO] Relay ESP32: 192.168.1.101
+[2026-01-10 10:14:44] [INFO] Entrance Cam: 172.16.95.209
+[2026-01-10 10:14:44] [INFO] Perimeter Cam: 192.168.1.103
+[2026-01-10 10:14:44] [INFO] Dashboard: http://localhost:5000
+[2026-01-10 10:14:44] [INFO] ============================================================
